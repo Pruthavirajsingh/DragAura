@@ -1,0 +1,97 @@
+/* ─── Page ─────────────────────────────────────────── */
+.page {
+  background: #080808;
+  min-height: 100vh;
+}
+
+/* ─── Vignette — reading-tunnel effect ─────────────── */
+.vignette {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 10;
+  background: linear-gradient(
+    to bottom,
+    #080808 0%,
+    rgba(8, 8, 8, 0.8) 14%,
+    transparent 32%,
+    transparent 68%,
+    rgba(8, 8, 8, 0.8) 86%,
+    #080808 100%
+  );
+}
+
+.spacer { height: 42vh; }
+
+/* ─── Content container ─────────────────────────────── */
+.content {
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 0 2.5rem;
+}
+
+/* ─── Body lines ────────────────────────────────────── */
+.line {
+  font-family: Arial, sans-serif;
+  font-weight: bold;
+  font-size: clamp(1.05rem, 2.1vw, 1.38rem);
+  color: #ffffff;
+  line-height: 1.72;
+  letter-spacing: 0.005em;
+  margin-bottom: 3rem;
+
+  /* Initial hidden state */
+  opacity: 0;
+  transform: translateY(44px) scale(0.972);
+  filter: blur(10px);
+  will-change: opacity, transform, filter;
+}
+
+.line--on {
+  /* Opacity tracks --spot CSS var (0.15 → 1), updated directly on DOM */
+  opacity: var(--spot, 0.9);
+  transform: translateY(0) scale(1);
+  filter: blur(0);
+  transition:
+    transform  1.05s cubic-bezier(0.16, 1, 0.3, 1),
+    filter     1.05s cubic-bezier(0.16, 1, 0.3, 1),
+    opacity    0.14s linear;  /* near-instant so spotlight feels live */
+}
+
+/* ─── Brand reveal ──────────────────────────────────── */
+.brand {
+  margin-top: 9rem;
+  margin-bottom: 0;
+  overflow: hidden;   /* masks the translateY slide-up */
+  line-height: 0.95;
+}
+
+.brand__char {
+  display: inline-block;
+  font-family: 'Syne', Arial, sans-serif;
+  font-weight: 800;
+  font-size: clamp(4rem, 12.5vw, 9.5rem);
+  letter-spacing: -0.025em;
+  color: #ffffff;
+
+  opacity: 0;
+  transform: translateY(108%);
+  will-change: opacity, transform;
+}
+
+.brand--on .brand__char {
+  opacity: 1;
+  transform: translateY(0);
+  transition:
+    opacity    0.75s cubic-bezier(0.22, 1, 0.36, 1),
+    transform  0.95s cubic-bezier(0.22, 1, 0.36, 1);
+  /* Each letter staggers in: 0, 60, 120 … ms */
+  transition-delay: calc(var(--i) * 0.06s + 0.05s);
+}
+
+/* ─── Mobile ────────────────────────────────────────── */
+@media (max-width: 600px) {
+  .content { padding: 0 1.4rem; }
+  .line { margin-bottom: 2.2rem; }
+  .brand { margin-top: 6rem; }
+}

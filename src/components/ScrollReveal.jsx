@@ -1,0 +1,100 @@
+import { useEffect, useRef, useState } from 'react'
+import './ScrollReveal.css'
+import DemandChart from './DemandChart.jsx'
+import ProductCarousel from './ProductCarousel.jsx'
+
+const CONTENT = [
+  { type: 'text', text: "The AI companies got the model right." },
+  { type: 'text', text: "They got the infrastructure assumption wrong." },
+  { type: 'text', text: "Training an AI requires massive compute in one place. That part, they solved." },
+  { type: 'text', text: "Running it — for a billion users, in real time, across a country — requires something entirely different." },
+  { type: 'text', text: "It requires compute everywhere." },
+  { type: 'text', text: "India is building data centers that look like the ones in Virginia and Oregon." },
+  { type: 'chart' },
+  { type: 'text', text: "That is the wrong answer for a country with an uneven grid, concentrated infrastructure, and AI adoption accelerating faster than the power sector can respond." },
+  { type: 'text', text: "The next layer of AI infrastructure in India will not be bigger warehouses." },
+  { type: 'text', text: "It will be distributed. Embedded in buildings, campuses, and towers. Closer to the people using it." },
+  { type: 'text', text: "That is what DragAura is building." },
+]
+
+function Line({ text }) {
+  const ref = useRef(null)
+  const [revealed, setRevealed] = useState(false)
+
+  useEffect(() => {
+    const el = ref.current
+    if (!el) return
+
+    const observer = new IntersectionObserver(
+      ([entry]) => { if (entry.isIntersecting) setRevealed(true) },
+      { threshold: 0.15, rootMargin: '0px 0px -60px 0px' }
+    )
+    observer.observe(el)
+
+    const update = () => {
+      const rect = el.getBoundingClientRect()
+      const elCenter = rect.top + rect.height / 2
+      const dist = Math.abs(elCenter - window.innerHeight * 0.5)
+      const range = window.innerHeight * 0.52
+      el.style.setProperty('--spot', Math.max(0.15, 1 - dist / range))
+    }
+
+    window.addEventListener('scroll', update, { passive: true })
+    update()
+
+    return () => {
+      observer.disconnect()
+      window.removeEventListener('scroll', update)
+    }
+  }, [])
+
+  return (
+    <p ref={ref} className={`line${revealed ? ' line--on' : ''}`}>
+      {text}
+    </p>
+  )
+}
+
+function Brand() {
+  const ref = useRef(null)
+  const [revealed, setRevealed] = useState(false)
+
+  useEffect(() => {
+    const el = ref.current
+    if (!el) return
+    const observer = new IntersectionObserver(
+      ([entry]) => { if (entry.isIntersecting) setRevealed(true) },
+      { threshold: 0.05 }
+    )
+    observer.observe(el)
+    return () => observer.disconnect()
+  }, [])
+
+  return (
+    <div ref={ref} className={`brand${revealed ? ' brand--on' : ''}`}>
+      {'DragAura'.split('').map((char, i) => (
+        <span key={i} className="brand__char" style={{ '--i': i }}>
+          {char}
+        </span>
+      ))}
+    </div>
+  )
+}
+
+export default function ScrollReveal() {
+  return (
+    <div className="page">
+      <div className="vignette" />
+      <div className="spacer" />
+      <main className="content">
+        {CONTENT.map((item, i) =>
+          item.type === 'chart'
+            ? <DemandChart key={i} />
+            : <Line key={i} text={item.text} />
+        )}
+        <Brand />
+        <ProductCarousel />
+      </main>
+    </div>
+  )
+}
