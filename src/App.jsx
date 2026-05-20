@@ -1,4 +1,5 @@
-import { BrowserRouter, Routes, Route } from 'react-router-dom'
+import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom'
+import PageWrapper from './components/PageWrapper.jsx'
 import Navbar from './components/Navbar.jsx'
 import ScrollReveal from './components/ScrollReveal.jsx'
 import Footer from './components/Footer.jsx'
@@ -14,13 +15,20 @@ function Home() {
   )
 }
 
+function AnimatedRoutes() {
+  const location = useLocation()
+  return (
+    <Routes location={location} key={location.pathname}>
+      <Route path="/" element={<PageWrapper><Home /></PageWrapper>} />
+      <Route path="/brief" element={<PageWrapper><BriefPage /></PageWrapper>} />
+    </Routes>
+  )
+}
+
 export default function App() {
   return (
     <BrowserRouter>
-      <Routes>
-        <Route path="/" element={<Home />} />
-        <Route path="/brief" element={<BriefPage />} />
-      </Routes>
+      <AnimatedRoutes />
     </BrowserRouter>
   )
 }

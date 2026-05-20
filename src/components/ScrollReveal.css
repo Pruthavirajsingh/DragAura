@@ -4,7 +4,7 @@
   min-height: 100vh;
 }
 
-/* ─── Vignette — reading-tunnel effect ─────────────── */
+/* ─── Vignette — very subtle, only at extreme edges ─── */
 .vignette {
   position: fixed;
   inset: 0;
@@ -12,12 +12,10 @@
   z-index: 10;
   background: linear-gradient(
     to bottom,
-    #080808 0%,
-    rgba(8, 8, 8, 0.8) 14%,
-    transparent 32%,
-    transparent 68%,
-    rgba(8, 8, 8, 0.8) 86%,
-    #080808 100%
+    rgba(8, 8, 8, 0.7) 0%,
+    transparent 12%,
+    transparent 88%,
+    rgba(8, 8, 8, 0.7) 100%
   );
 }
 
@@ -33,17 +31,17 @@
 /* ─── Body lines ────────────────────────────────────── */
 .line {
   font-family: Arial, sans-serif;
-  font-weight: bold;
-  font-size: clamp(1.05rem, 2.1vw, 1.38rem);
+  font-weight: 400;
+  font-size: 1.15rem;
   color: #ffffff;
-  line-height: 1.72;
-  letter-spacing: 0.005em;
+  line-height: 1.75;
+  letter-spacing: 0.01em;
   margin-bottom: 3rem;
 
   /* Initial hidden state */
   opacity: 0;
   transform: translateY(44px) scale(0.972);
-  filter: blur(10px);
+  filter: blur(8px);
   will-change: opacity, transform, filter;
 }
 
@@ -95,8 +93,8 @@
   .content { padding: 0 1.4rem; }
   .line {
     margin-bottom: 2.2rem;
-    /* Lighter blur saves GPU on mobile */
-    filter: blur(6px);
+    font-size: 1rem;
+    filter: blur(5px);
   }
   .line--on { filter: blur(0); }
   .brand { margin-top: 5rem; }

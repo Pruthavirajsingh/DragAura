@@ -7,7 +7,7 @@ const CONTENT = [
   { type: 'text', text: "The AI companies got the model right." },
   { type: 'text', text: "They got the infrastructure assumption wrong." },
   { type: 'text', text: "Training an AI requires massive compute in one place. That part, they solved." },
-  { type: 'text', text: "Running it — for a billion users, in real time, across a country — requires something entirely different." },
+  { type: 'text', text: "Running it for a billion users, in real time, across a country, requires something entirely different." },
   { type: 'text', text: "It requires compute everywhere." },
   { type: 'text', text: "India is building data centers that look like the ones in Virginia and Oregon." },
   { type: 'chart' },
@@ -36,7 +36,7 @@ function Line({ text }) {
       const elCenter = rect.top + rect.height / 2
       const dist = Math.abs(elCenter - window.innerHeight * 0.5)
       const range = window.innerHeight * 0.52
-      el.style.setProperty('--spot', Math.max(0.15, 1 - dist / range))
+      el.style.setProperty('--spot', Math.max(0.5, 1 - dist / range))
     }
 
     window.addEventListener('scroll', update, { passive: true })

@@ -30,14 +30,6 @@
 }
 
 /* Header */
-.bp__eyebrow {
-  font-size: 0.7rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: #3a3a3a;
-  margin-bottom: 1.6rem;
-}
-
 .bp__heading {
   font-family: 'Syne', Arial, sans-serif;
   font-weight: 800;
@@ -63,10 +55,10 @@
 }
 
 .bp__para {
-  font-size: clamp(0.95rem, 1.8vw, 1.1rem);
-  line-height: 1.8;
+  font-size: 1.05rem;
+  line-height: 1.85;
   color: #cccccc;
-  font-weight: bold;
+  font-weight: 400;
 }
 
 /* CTA section */
@@ -133,6 +125,50 @@
   letter-spacing: -0.02em;
   color: #1e1e1e;
   margin-top: 2rem;
+}
+
+/* ─── End section: image behind CTA ─── */
+.bp__end {
+  position: relative;
+  min-height: 640px;
+  overflow: hidden;
+}
+
+.bp__end-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 75%;  /* hardware sits at bottom, open sky at top */
+}
+
+/* Fade from page bg at the very top edge only */
+.bp__end-fade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, #080808 0%, transparent 20%);
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* Bottom darkening so CTA text is always readable */
+.bp__end::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 55%;
+  background: linear-gradient(to top, rgba(0,0,0,0.55) 0%, transparent 100%);
+  z-index: 1;
+  pointer-events: none;
+}
+
+
+@media (max-width: 600px) {
+  .bp__end { min-height: 420px; }
+  .bp__end-content { padding: 0 1.4rem 3rem; }
 }
 
 @media (max-width: 600px) {

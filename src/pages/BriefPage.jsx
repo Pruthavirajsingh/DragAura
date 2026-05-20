@@ -38,7 +38,6 @@ export default function BriefPage() {
       <div className="bp__inner">
         {/* Header */}
         <div className="bp__header">
-          <p className="bp__eyebrow">Confidential — For Authorised Recipients Only</p>
           <h1 className="bp__heading">Product Brief: DragAura V1.0</h1>
           <div className="bp__rule" />
         </div>
@@ -50,16 +49,13 @@ export default function BriefPage() {
           ))}
         </div>
 
-        {/* Footer CTA */}
+        {/* CTA */}
         <div className="bp__cta-section">
           <div className="bp__cta-rule" />
-
           <a href="mailto:invest@dragaura.com" className="bp__cta-btn">
             Connect for Investment
           </a>
-
-          <p className="bp__follow-label">Stay connected — follow our journey</p>
-
+          <p className="bp__follow-label">Stay connected, follow our journey</p>
           <div className="bp__socials">
             <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer"
                className="bp__social-link" aria-label="LinkedIn">
@@ -72,9 +68,18 @@ export default function BriefPage() {
               <span>X / Twitter</span>
             </a>
           </div>
-
           <p className="bp__brand">DragAura</p>
         </div>
+      </div>
+
+      {/* Full-width image — pure visual, no overlay */}
+      <div className="bp__end">
+        <div className="bp__end-fade" />
+        <img
+          src="/images/Brief Page Banner.webp"
+          alt="DragAura compute node"
+          className="bp__end-img"
+        />
       </div>
     </div>
   )
