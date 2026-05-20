@@ -70,12 +70,22 @@ function Brand() {
     return () => observer.disconnect()
   }, [])
 
+  const words = ['Drag', 'Aura']
+  let charIndex = 0
+
   return (
     <div ref={ref} className={`brand${revealed ? ' brand--on' : ''}`}>
-      {'DragAura'.split('').map((char, i) => (
-        <span key={i} className="brand__char" style={{ '--i': i }}>
-          {char}
-        </span>
+      {words.map((word) => (
+        <div key={word} className="brand__line">
+          {word.split('').map((char) => {
+            const i = charIndex++
+            return (
+              <span key={i} className="brand__char" style={{ '--i': i }}>
+                {char}
+              </span>
+            )
+          })}
+        </div>
       ))}
     </div>
   )
