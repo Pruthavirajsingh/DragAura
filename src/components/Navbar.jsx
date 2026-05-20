@@ -21,32 +21,26 @@ export default function Navbar() {
     <>
       <nav className="navbar">
         <div className="navbar__right">
-          <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer"
-             className="navbar__icon" aria-label="LinkedIn">
-            <LinkedInIcon />
-          </a>
-          <a href="https://x.com" target="_blank" rel="noopener noreferrer"
-             className="navbar__icon" aria-label="X / Twitter">
-            <TwitterIcon />
-          </a>
-          <button className="navbar__btn navbar__btn--outline" onClick={() => setShowModal(true)}>
-            Request Product Brief
-          </button>
-          <a href="mailto:invest@dragaura.com" className="navbar__btn">
-            Connect for Investment
-          </a>
+          <div className="navbar__icons">
+            <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer"
+               className="navbar__icon" aria-label="LinkedIn">
+              <LinkedInIcon />
+            </a>
+            <a href="https://x.com" target="_blank" rel="noopener noreferrer"
+               className="navbar__icon" aria-label="X / Twitter">
+              <TwitterIcon />
+            </a>
+          </div>
+          <div className="navbar__btns">
+            <button className="navbar__btn navbar__btn--outline" onClick={() => setShowModal(true)}>
+              Request Product Brief
+            </button>
+            <a href="mailto:invest@dragaura.com" className="navbar__btn">
+              Connect for Investment
+            </a>
+          </div>
         </div>
       </nav>
-
-      {/* Mobile bottom CTA bar */}
-      <div className="navbar__mobile-cta">
-        <button className="navbar__mobile-btn navbar__mobile-btn--outline" onClick={() => setShowModal(true)}>
-          Request Product Brief
-        </button>
-        <a href="mailto:invest@dragaura.com" className="navbar__mobile-btn navbar__mobile-btn--fill">
-          Connect for Investment
-        </a>
-      </div>
 
       {showModal && <EmailModal onClose={() => setShowModal(false)} />}
     </>

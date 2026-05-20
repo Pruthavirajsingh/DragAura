@@ -66,69 +66,37 @@
   border-color: rgba(255, 255, 255, 0.6);
 }
 
-/* Mobile bottom CTA bar — hidden on desktop */
-.navbar__mobile-cta {
-  display: none;
+/* Icon group and button group — inline on desktop */
+.navbar__icons,
+.navbar__btns {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
 }
 
 @media (max-width: 640px) {
   .navbar {
-    padding: 0.9rem 1.25rem;
+    padding: 0.75rem 1.25rem;
+    align-items: flex-end;
   }
-  /* Both CTA buttons move to bottom bar on mobile */
-  .navbar__btn--outline,
-  .navbar__btn {
-    display: none;
-  }
+
   .navbar__right {
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.5rem;
+  }
+
+  .navbar__icons {
     gap: 0.9rem;
   }
 
-  .navbar__mobile-cta {
-    display: flex;
-    position: fixed;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    z-index: 100;
-    padding: 0.7rem 1rem 1.4rem; /* extra bottom padding for home indicator */
-    gap: 0.55rem;
-    background: linear-gradient(to top, rgba(8,8,8,0.97) 55%, rgba(8,8,8,0.75) 100%);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
+  .navbar__btns {
+    gap: 0.45rem;
   }
 
-  .navbar__mobile-btn {
-    flex: 1;
-    font-family: Arial, sans-serif;
-    font-weight: bold;
-    font-size: 0.76rem;
-    letter-spacing: 0.04em;
-    text-align: center;
-    padding: 0.65rem 0.5rem;
-    border-radius: 2px;
-    cursor: pointer;
-    text-decoration: none;
-    transition: background 0.2s ease, color 0.2s ease;
-  }
-
-  .navbar__mobile-btn--outline {
-    background: transparent;
-    color: #ffffff;
-    border: 1px solid rgba(255, 255, 255, 0.35);
-  }
-
-  .navbar__mobile-btn--outline:hover {
-    background: rgba(255, 255, 255, 0.08);
-  }
-
-  .navbar__mobile-btn--fill {
-    background: #ffffff;
-    color: #000000;
-    border: 1px solid #ffffff;
-  }
-
-  .navbar__mobile-btn--fill:hover {
-    background: #e0e0e0;
+  .navbar__btn {
+    font-size: 0.68rem;
+    padding: 0.4rem 0.65rem;
+    white-space: nowrap;
   }
 }
