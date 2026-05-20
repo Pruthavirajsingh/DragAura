@@ -38,6 +38,16 @@ export default function Navbar() {
         </div>
       </nav>
 
+      {/* Mobile bottom CTA bar */}
+      <div className="navbar__mobile-cta">
+        <button className="navbar__mobile-btn navbar__mobile-btn--outline" onClick={() => setShowModal(true)}>
+          Request Product Brief
+        </button>
+        <a href="mailto:invest@dragaura.com" className="navbar__mobile-btn navbar__mobile-btn--fill">
+          Connect for Investment
+        </a>
+      </div>
+
       {showModal && <EmailModal onClose={() => setShowModal(false)} />}
     </>
   )
