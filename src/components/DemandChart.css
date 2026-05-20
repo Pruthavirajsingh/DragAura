@@ -136,6 +136,10 @@
 .dc__leg.l-ai { color: #ffffff; }
 
 @media (max-width: 600px) {
-  .dc__legend { gap: 1.2rem; }
-  .dc__tip { min-width: 120px; font-size: 0.65rem; }
+  .dc { margin: 2rem 0 3rem; }
+  .dc__legend { gap: 1rem; flex-direction: column; }
+  .dc__tip { min-width: 110px; padding: 0.4rem 0.6rem; }
+  .dc__tick { font-size: 9px; }
+  .dc__ann  { font-size: 9px; }
+  .dc__title { font-size: 0.65rem; }
 }

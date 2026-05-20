@@ -136,6 +136,9 @@
 }
 
 @media (max-width: 600px) {
-  .bp__inner { padding: 6rem 1.4rem 4rem; }
-  .bp__back  { left: 1.4rem; }
+  .bp__inner  { padding: 5.5rem 1.4rem 4rem; }
+  .bp__back   { left: 1.4rem; top: 1rem; }
+  .bp__socials { gap: 1.2rem; }
+  .bp__cta-btn { font-size: 0.78rem; padding: 0.65rem 1.4rem; }
+  .bp__body   { gap: 1.2rem; }
 }

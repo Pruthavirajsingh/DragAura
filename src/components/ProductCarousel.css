@@ -52,10 +52,15 @@
 }
 
 @media (max-width: 600px) {
+  .pc {
+    /* Less aggressive fade on narrow screens */
+    mask-image: linear-gradient(to right, transparent 0%, black 10%, black 90%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, black 10%, black 90%, transparent 100%);
+  }
   .pc__card {
-    width: 300px;
+    width: 280px;
   }
   .pc__img {
-    height: 200px;
+    height: 185px;
   }
 }

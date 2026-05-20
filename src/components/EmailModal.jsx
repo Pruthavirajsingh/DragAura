@@ -1,28 +1,43 @@
 import { useState } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { useTransitionNavigate } from '../hooks/useTransitionNavigate.js'
 import './EmailModal.css'
 
+// Replace with your Formspree / Zapier webhook URL to enable Substack automation
+const WEBHOOK_URL = ''
+
 export default function EmailModal({ onClose }) {
-  const [email, setEmail] = useState('')
-  const [error, setError] = useState('')
-  const navigate = useNavigate()
+  const [email, setEmail]     = useState('')
+  const [error, setError]     = useState('')
+  const [loading, setLoading] = useState(false)
+  const navigateTo = useTransitionNavigate()
 
-  const validate = (val) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val)
+  const validate = (v) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault()
-    if (!validate(email)) {
-      setError('Please enter a valid email address.')
-      return
-    }
+    if (!validate(email)) { setError('Please enter a valid email address.'); return }
 
-    // Save email with timestamp to localStorage
+    setLoading(true)
+
+    // Save locally
     const existing = JSON.parse(localStorage.getItem('da_brief_leads') || '[]')
     existing.push({ email, ts: new Date().toISOString() })
     localStorage.setItem('da_brief_leads', JSON.stringify(existing))
 
+    // Fire to webhook if configured (Formspree / Zapier → Substack)
+    if (WEBHOOK_URL) {
+      try {
+        await fetch(WEBHOOK_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email }),
+        })
+      } catch (_) { /* non-blocking — local save already done */ }
+    }
+
+    setLoading(false)
     onClose()
-    navigate('/brief')
+    navigateTo('/brief')
   }
 
   return (
@@ -40,7 +55,9 @@ export default function EmailModal({ onClose }) {
             autoFocus
           />
           {error && <p className="em__error">{error}</p>}
-          <button type="submit" className="em__submit">Access Brief →</button>
+          <button type="submit" className="em__submit" disabled={loading}>
+            {loading ? 'Sending…' : 'Access Brief →'}
+          </button>
         </form>
       </div>
     </div>

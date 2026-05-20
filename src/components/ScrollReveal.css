@@ -91,7 +91,13 @@
 
 /* ─── Mobile ────────────────────────────────────────── */
 @media (max-width: 600px) {
+  .spacer { height: 25vh; }
   .content { padding: 0 1.4rem; }
-  .line { margin-bottom: 2.2rem; }
-  .brand { margin-top: 6rem; }
+  .line {
+    margin-bottom: 2.2rem;
+    /* Lighter blur saves GPU on mobile */
+    filter: blur(6px);
+  }
+  .line--on { filter: blur(0); }
+  .brand { margin-top: 5rem; }
 }

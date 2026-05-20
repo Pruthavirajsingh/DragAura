@@ -66,12 +66,19 @@
   border-color: rgba(255, 255, 255, 0.6);
 }
 
-@media (max-width: 500px) {
+@media (max-width: 640px) {
   .navbar {
-    padding: 1rem 1.25rem;
+    padding: 0.9rem 1.25rem;
+  }
+  /* Hide "Request Product Brief" on mobile — keep only invest CTA + icons */
+  .navbar__btn--outline {
+    display: none;
   }
   .navbar__btn {
-    font-size: 0.7rem;
-    padding: 0.45rem 0.9rem;
+    font-size: 0.72rem;
+    padding: 0.45rem 0.85rem;
+  }
+  .navbar__right {
+    gap: 0.9rem;
   }
 }

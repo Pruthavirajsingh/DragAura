@@ -1,5 +1,5 @@
 import { useEffect } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { useTransitionNavigate } from '../hooks/useTransitionNavigate.js'
 import './BriefPage.css'
 
 const LinkedInIcon = () => (
@@ -26,14 +26,14 @@ const PARAGRAPHS = [
 ]
 
 export default function BriefPage() {
-  const navigate = useNavigate()
+  const navigateTo = useTransitionNavigate()
 
   useEffect(() => { window.scrollTo(0, 0) }, [])
 
   return (
     <div className="bp">
       {/* Back */}
-      <button className="bp__back" onClick={() => navigate('/')}>← Back</button>
+      <button className="bp__back" onClick={() => navigateTo('/')}>← Back</button>
 
       <div className="bp__inner">
         {/* Header */}
