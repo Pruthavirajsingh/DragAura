@@ -52,7 +52,6 @@ export default function EmailModal({ onClose }) {
             placeholder="you@company.com"
             value={email}
             onChange={(e) => { setEmail(e.target.value); setError('') }}
-            autoFocus
           />
           {error && <p className="em__error">{error}</p>}
           <button type="submit" className="em__submit" disabled={loading}>

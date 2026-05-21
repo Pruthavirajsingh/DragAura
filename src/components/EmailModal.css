@@ -10,6 +10,13 @@
   animation: em-fade-in 0.2s ease;
 }
 
+@media (max-width: 640px) {
+  .em__overlay {
+    align-items: flex-end;
+    justify-content: stretch;
+  }
+}
+
 @keyframes em-fade-in {
   from { opacity: 0; }
   to   { opacity: 1; }
@@ -24,6 +31,19 @@
   max-width: 420px;
   border-radius: 4px;
   animation: em-slide-up 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (max-width: 640px) {
+  .em__box {
+    max-width: 100%;
+    border-radius: 16px 16px 0 0;
+    border-left: none;
+    border-right: none;
+    border-bottom: none;
+    padding: 2rem 1.6rem;
+    /* safe area for home indicator on iOS */
+    padding-bottom: calc(1.8rem + env(safe-area-inset-bottom, 0px));
+  }
 }
 
 @keyframes em-slide-up {
