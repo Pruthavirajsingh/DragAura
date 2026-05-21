@@ -47,7 +47,6 @@ export default function InsightsPage() {
               <img src={article.image} alt="" className="ip__item-thumb" />
               <div className="ip__item-inner">
                 <div className="ip__item-left">
-                  <span className="ip__item-num">{article.number}</span>
                   <span className="ip__item-cat">{article.category}</span>
                   <h2 className="ip__item-title">{article.title}</h2>
                 </div>
