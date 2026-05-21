@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react'
+import { createPortal } from 'react-dom'
 import { useTransitionNavigate } from '../hooks/useTransitionNavigate.js'
 import './EmailModal.css'
 
@@ -46,7 +47,7 @@ export default function EmailModal({ onClose }) {
     navigateTo('/brief')
   }
 
-  return (
+  return createPortal(
     <div className="em__overlay" onClick={onClose}>
       <div className="em__box" onClick={(e) => e.stopPropagation()}>
 
@@ -81,6 +82,7 @@ export default function EmailModal({ onClose }) {
         </div>
 
       </div>
-    </div>
+    </div>,
+    document.body
   )
 }
