@@ -16,12 +16,14 @@ export default function InsightsPage() {
         {/* Sticky left visual panel */}
         <div className="ip__visual">
           {ARTICLES.map((article, i) => (
-            <div
+            <img
               key={article.slug}
-              className={`ip__visual-layer ip__visual-layer--${article.coverStyle}${active === i ? ' ip__visual-layer--on' : ''}`}
+              src={article.image}
+              alt={article.title}
+              className={`ip__visual-img${active === i ? ' ip__visual-img--on' : ''}`}
             />
           ))}
-          <div className="ip__visual-grid" />
+          <div className="ip__visual-fade" />
         </div>
 
         {/* Right scrollable list */}

@@ -53,7 +53,8 @@ export default function EmailModal({ onClose }) {
 
         {/* Document preview header */}
         <div className="em__header">
-          <div className="em__header-grid" />
+          <img src="/images/Brief Page Banner.webp" alt="" className="em__header-img" />
+          <div className="em__header-fade" />
           <div className="em__header-content">
             <span className="em__doc-tag">Product Brief</span>
             <p className="em__doc-title">DragAura Infrastructure Thesis</p>
