@@ -1,3 +1,4 @@
+import { useTransitionNavigate } from '../hooks/useTransitionNavigate.js'
 import './Footer.css'
 
 const LinkedInIcon = () => (
@@ -13,10 +14,12 @@ const TwitterIcon = () => (
 )
 
 export default function Footer() {
+  const navigateTo = useTransitionNavigate()
+
   return (
     <footer className="footer">
       <div className="footer__inner">
-        <span className="footer__brand">DragAura</span>
+        <button className="footer__brand" onClick={() => navigateTo('/')}>DragAura</button>
         <span className="footer__copy">© {new Date().getFullYear()} DragAura. All rights reserved.</span>
         <div className="footer__socials">
           <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer"
