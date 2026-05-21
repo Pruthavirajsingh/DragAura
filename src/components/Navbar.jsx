@@ -15,10 +15,12 @@ export default function Navbar() {
         </button>
         <div className="navbar__right">
           <button className="navbar__btn navbar__btn--outline" onClick={() => setShowModal(true)}>
-            Request Product Brief
+            <span className="navbar__btn-full">Request Product Brief</span>
+            <span className="navbar__btn-short">Brief</span>
           </button>
           <a href="mailto:invest@dragaura.com" className="navbar__btn">
-            Connect for Investment
+            <span className="navbar__btn-full">Connect for Investment</span>
+            <span className="navbar__btn-short">Invest</span>
           </a>
         </div>
       </nav>
