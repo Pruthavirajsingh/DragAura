@@ -8,7 +8,8 @@ export const ARTICLES = [
     date: 'May 2025',
     readTime: '7 min read',
     coverStyle: 1,
-    image: '/images/Dragaura Product 1.webp',
+    image: '/images/Dragaura Product 3.webp',
+    heroImage: '/images/Dragaura Product 1.webp',
     sections: [
       {
         heading: null,
@@ -52,6 +53,7 @@ export const ARTICLES = [
     readTime: '6 min read',
     coverStyle: 2,
     image: '/images/Dragaura Product 2.webp',
+    heroImage: '/images/Dragaura Product 1.webp',
     sections: [
       {
         heading: null,
@@ -96,6 +98,7 @@ export const ARTICLES = [
     readTime: '8 min read',
     coverStyle: 3,
     image: '/images/Dragaura Product 3.webp',
+    heroImage: '/images/Dragaura Product 1.webp',
     sections: [
       {
         heading: null,

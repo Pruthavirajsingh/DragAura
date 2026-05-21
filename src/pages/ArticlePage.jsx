@@ -25,7 +25,7 @@ export default function ArticlePage() {
       <button className="ap__back" onClick={() => navigateTo('/insights')}>← Insights</button>
 
       <div className="ap__hero">
-        <img src={article.image} alt={article.title} className="ap__hero-img" />
+        <img src={article.heroImage} alt={article.title} className="ap__hero-img" />
         <div className="ap__hero-fade" />
         <div className="ap__hero-content">
           <span className="ap__category">{article.category}</span>
