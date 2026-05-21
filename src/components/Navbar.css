@@ -12,12 +12,6 @@
   backdrop-filter: blur(0px);
 }
 
-.navbar__left {
-  display: flex;
-  align-items: center;
-  gap: 1.6rem;
-}
-
 .navbar__logo {
   font-family: 'Syne', Arial, sans-serif;
   font-weight: 800;
@@ -33,20 +27,89 @@
 
 .navbar__logo:hover { opacity: 0.7; }
 
-.navbar__nav-link {
-  font-family: Arial, sans-serif;
-  font-weight: bold;
-  font-size: 0.78rem;
-  letter-spacing: 0.04em;
-  color: #666;
+/* Hamburger */
+.navbar__menu-wrap {
+  position: relative;
+}
+
+.navbar__hamburger {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+  width: 28px;
+  height: 28px;
   background: none;
   border: none;
   cursor: pointer;
   padding: 0;
-  transition: color 0.2s;
 }
 
-.navbar__nav-link:hover { color: #ffffff; }
+.navbar__hamburger span {
+  display: block;
+  width: 18px;
+  height: 1.5px;
+  background: rgba(255,255,255,0.45);
+  border-radius: 1px;
+  transition: background 0.2s, transform 0.25s, opacity 0.2s;
+  transform-origin: center;
+}
+
+.navbar__hamburger:hover span { background: #ffffff; }
+
+/* X state */
+.navbar__hamburger--open span:nth-child(1) {
+  transform: translateY(5.5px) rotate(45deg);
+  background: #ffffff;
+}
+.navbar__hamburger--open span:nth-child(2) {
+  opacity: 0;
+}
+.navbar__hamburger--open span:nth-child(3) {
+  transform: translateY(-5.5px) rotate(-45deg);
+  background: #ffffff;
+}
+
+/* Dropdown */
+.navbar__menu {
+  position: absolute;
+  top: calc(100% + 0.75rem);
+  right: 0;
+  background: #111;
+  border: 1px solid #222;
+  border-radius: 4px;
+  min-width: 150px;
+  padding: 0.4rem;
+  z-index: 200;
+  animation: menu-drop 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes menu-drop {
+  from { opacity: 0; transform: translateY(-6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.navbar__menu-item {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 0.55rem 0.85rem;
+  font-family: Arial, sans-serif;
+  font-weight: bold;
+  font-size: 0.8rem;
+  letter-spacing: 0.03em;
+  color: #888;
+  background: none;
+  border: none;
+  border-radius: 2px;
+  cursor: pointer;
+  transition: color 0.15s, background 0.15s;
+}
+
+.navbar__menu-item:hover {
+  color: #ffffff;
+  background: #1a1a1a;
+}
 
 .navbar__right {
   display: flex;
@@ -109,16 +172,8 @@
     padding: 0.8rem 1rem;
   }
 
-  .navbar__left {
-    gap: 0.9rem;
-  }
-
   .navbar__logo {
     font-size: 0.95rem;
-  }
-
-  .navbar__nav-link {
-    font-size: 0.7rem;
   }
 
   .navbar__right {
