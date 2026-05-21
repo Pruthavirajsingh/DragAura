@@ -20,7 +20,10 @@ export default function Footer() {
     <footer className="footer">
       <div className="footer__inner">
         <button className="footer__brand" onClick={() => navigateTo('/')}>DragAura</button>
-        <span className="footer__copy">© {new Date().getFullYear()} DragAura. All rights reserved.</span>
+        <div className="footer__center">
+          <span className="footer__copy">© {new Date().getFullYear()} DragAura. All rights reserved.</span>
+          <a href="mailto:hello@dragaura.com" className="footer__email">hello@dragaura.com</a>
+        </div>
         <div className="footer__socials">
           <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer"
              className="footer__social-icon" aria-label="LinkedIn">
@@ -31,6 +34,7 @@ export default function Footer() {
             <TwitterIcon />
           </a>
         </div>
+        <a href="mailto:hello@dragaura.com" className="footer__email footer__email--mobile">hello@dragaura.com</a>
       </div>
     </footer>
   )

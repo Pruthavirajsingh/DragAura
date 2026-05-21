@@ -3,6 +3,7 @@ import PageWrapper from './components/PageWrapper.jsx'
 import Navbar from './components/Navbar.jsx'
 import ScrollReveal from './components/ScrollReveal.jsx'
 import Footer from './components/Footer.jsx'
+import FAQ from './components/FAQ.jsx'
 import BriefPage from './pages/BriefPage.jsx'
 import InsightsPage from './pages/InsightsPage.jsx'
 import ArticlePage from './pages/ArticlePage.jsx'
@@ -12,6 +13,7 @@ function Home() {
     <>
       <Navbar />
       <ScrollReveal />
+      <FAQ />
       <Footer />
     </>
   )

@@ -1,5 +1,6 @@
 import { useEffect } from 'react'
 import { useTransitionNavigate } from '../hooks/useTransitionNavigate.js'
+import { useSEO } from '../hooks/useSEO.js'
 import './BriefPage.css'
 
 const LinkedInIcon = () => (
@@ -29,6 +30,12 @@ export default function BriefPage() {
   const navigateTo = useTransitionNavigate()
 
   useEffect(() => { window.scrollTo(0, 0) }, [])
+
+  useSEO({
+    title: 'Infrastructure Brief',
+    description: 'Read the DragAura infrastructure thesis: why centralized AI cannot sustain India\'s growth, and what a distributed compute layer changes.',
+    path: '/brief',
+  })
 
   return (
     <div className="bp">

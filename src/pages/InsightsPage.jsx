@@ -1,11 +1,17 @@
 import { useState } from 'react'
 import { useTransitionNavigate } from '../hooks/useTransitionNavigate.js'
+import { useSEO } from '../hooks/useSEO.js'
 import { ARTICLES } from '../data/articles.js'
 import './InsightsPage.css'
 
 export default function InsightsPage() {
   const navigateTo = useTransitionNavigate()
   const [active, setActive] = useState(0)
+  useSEO({
+    title: 'Insights',
+    description: 'Analysis and perspectives on AI infrastructure, edge compute, and distributed systems in India.',
+    path: '/insights',
+  })
 
   return (
     <div className="ip">

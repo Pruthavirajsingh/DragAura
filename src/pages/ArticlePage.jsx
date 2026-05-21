@@ -1,8 +1,32 @@
 import { useEffect } from 'react'
 import { useParams } from 'react-router-dom'
 import { useTransitionNavigate } from '../hooks/useTransitionNavigate.js'
+import { useSEO } from '../hooks/useSEO.js'
 import { ARTICLES } from '../data/articles.js'
 import './ArticlePage.css'
+
+function ArticleSchema({ article }) {
+  useEffect(() => {
+    const schema = {
+      '@context': 'https://schema.org',
+      '@type': 'Article',
+      headline: article.title,
+      description: article.excerpt,
+      datePublished: '2025-05-01',
+      author: { '@type': 'Organization', name: 'DragAura' },
+      publisher: { '@type': 'Organization', name: 'DragAura', url: 'https://dragaura.com' },
+      image: `https://dragaura.com${article.heroImage}`,
+      url: `https://dragaura.com/insights/${article.slug}`,
+    }
+    const el = document.createElement('script')
+    el.type = 'application/ld+json'
+    el.id   = 'article-schema'
+    el.text = JSON.stringify(schema)
+    document.head.appendChild(el)
+    return () => { document.getElementById('article-schema')?.remove() }
+  }, [article])
+  return null
+}
 
 export default function ArticlePage() {
   const { slug } = useParams()
@@ -10,6 +34,13 @@ export default function ArticlePage() {
   const article = ARTICLES.find((a) => a.slug === slug)
 
   useEffect(() => { window.scrollTo(0, 0) }, [slug])
+
+  useSEO({
+    title:       article?.title,
+    description: article?.excerpt,
+    path:        article ? `/insights/${article.slug}` : '/insights',
+    image:       article ? `https://dragaura.com${article.heroImage}` : undefined,
+  })
 
   if (!article) {
     return (
@@ -22,6 +53,7 @@ export default function ArticlePage() {
 
   return (
     <div className="ap">
+      <ArticleSchema article={article} />
       <button className="ap__back" onClick={() => navigateTo('/insights')}>← Insights</button>
 
       <div className="ap__hero">
