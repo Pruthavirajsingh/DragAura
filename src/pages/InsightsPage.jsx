@@ -44,6 +44,7 @@ export default function InsightsPage() {
               onClick={() => navigateTo(`/insights/${article.slug}`)}
             >
               <div className="ip__item-rule" />
+              <img src={article.image} alt="" className="ip__item-thumb" />
               <div className="ip__item-inner">
                 <div className="ip__item-left">
                   <span className="ip__item-num">{article.number}</span>
