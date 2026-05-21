@@ -58,7 +58,6 @@ export default function EmailModal({ onClose }) {
           <div className="em__header-content">
             <span className="em__doc-tag">Product Brief</span>
             <p className="em__doc-title">DragAura Infrastructure Thesis</p>
-            <p className="em__doc-meta">V1.0 · 8 pages · May 2025</p>
           </div>
         </div>
 
@@ -79,7 +78,7 @@ export default function EmailModal({ onClose }) {
               {loading ? 'Sending…' : 'Access Brief →'}
             </button>
           </form>
-          <p className="em__note">Don't worry, we won't spam your inbox! Only Important Details will be shared.</p>
+          <p className="em__note">Don't worry, we won't spam your inbox!</p>
         </div>
 
       </div>
