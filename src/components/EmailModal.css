@@ -29,7 +29,7 @@
 
 @media (max-width: 640px) {
   .em__box {
-    max-width: calc(100% - 2.8rem);
+    max-width: calc(100vw - 2.4rem);
     padding: 2rem 1.6rem;
   }
 }

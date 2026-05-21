@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { useTransitionNavigate } from '../hooks/useTransitionNavigate.js'
 import './EmailModal.css'
 
@@ -10,6 +10,12 @@ export default function EmailModal({ onClose }) {
   const [error, setError]     = useState('')
   const [loading, setLoading] = useState(false)
   const navigateTo = useTransitionNavigate()
+
+  useEffect(() => {
+    const prev = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    return () => { document.body.style.overflow = prev }
+  }, [])
 
   const validate = (v) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)
 
