@@ -3,6 +3,12 @@ import './ScrollReveal.css'
 import DemandChart from './DemandChart.jsx'
 import ProductCarousel from './ProductCarousel.jsx'
 
+const STATS = [
+  { value: '10 GW',  label: 'AI compute demand\nin India by 2030' },
+  { value: '10×',    label: 'Power density of AI\nvs. traditional cloud' },
+  { value: '5+ yrs', label: 'Average grid connection\ndelay for hyperscale' },
+]
+
 const CONTENT = [
   { type: 'text', text: "The AI companies got the model right." },
   { type: 'text', text: "They got the infrastructure assumption wrong." },
@@ -15,6 +21,7 @@ const CONTENT = [
   { type: 'text', text: "The next layer of AI infrastructure in India will not be bigger warehouses." },
   { type: 'text', text: "It will be distributed. Embedded in buildings, campuses, and towers. Closer to the people using it." },
   { type: 'text', text: "That is what DragAura is building." },
+  { type: 'stats' },
 ]
 
 function Line({ text }) {
@@ -52,6 +59,33 @@ function Line({ text }) {
     <p ref={ref} className={`line${revealed ? ' line--on' : ''}`}>
       {text}
     </p>
+  )
+}
+
+function Stats() {
+  const ref = useRef(null)
+  const [revealed, setRevealed] = useState(false)
+
+  useEffect(() => {
+    const el = ref.current
+    if (!el) return
+    const observer = new IntersectionObserver(
+      ([entry]) => { if (entry.isIntersecting) setRevealed(true) },
+      { threshold: 0.2 }
+    )
+    observer.observe(el)
+    return () => observer.disconnect()
+  }, [])
+
+  return (
+    <div ref={ref} className={`stats${revealed ? ' stats--on' : ''}`}>
+      {STATS.map((s, i) => (
+        <div key={i} className="stats__item" style={{ '--si': i }}>
+          <span className="stats__value">{s.value}</span>
+          <span className="stats__label">{s.label}</span>
+        </div>
+      ))}
+    </div>
   )
 }
 
@@ -98,9 +132,9 @@ export default function ScrollReveal() {
       <div className="spacer" />
       <main className="content">
         {CONTENT.map((item, i) =>
-          item.type === 'chart'
-            ? <DemandChart key={i} />
-            : <Line key={i} text={item.text} />
+          item.type === 'chart' ? <DemandChart key={i} /> :
+          item.type === 'stats' ? <Stats key={i} /> :
+          <Line key={i} text={item.text} />
         )}
         <Brand />
         <ProductCarousel />

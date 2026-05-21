@@ -50,7 +50,8 @@ export default function EmailModal({ onClose }) {
     <div className="em__overlay" onClick={onClose}>
       <div className="em__box" onClick={(e) => e.stopPropagation()}>
         <button className="em__close" onClick={onClose}>✕</button>
-        <p className="em__label">Enter your email to access the product brief</p>
+        <p className="em__label">Access the infrastructure thesis</p>
+        <p className="em__sublabel">An 8-page analysis of India's AI compute gap and how we're solving it — sent immediately, no spam.</p>
         <form onSubmit={handleSubmit} className="em__form">
           <input
             type="email"

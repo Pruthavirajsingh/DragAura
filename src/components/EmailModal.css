@@ -57,10 +57,18 @@
 .em__label {
   font-family: Arial, sans-serif;
   font-weight: bold;
-  font-size: 0.9rem;
+  font-size: 0.95rem;
   color: #ffffff;
+  margin-bottom: 0.45rem;
+  line-height: 1.4;
+}
+
+.em__sublabel {
+  font-family: Arial, sans-serif;
+  font-size: 0.8rem;
+  color: #555;
+  line-height: 1.55;
   margin-bottom: 1.5rem;
-  line-height: 1.5;
 }
 
 .em__form {

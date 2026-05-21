@@ -45,13 +45,21 @@ export default function BriefPage() {
         {/* Body */}
         <div className="bp__body">
           {PARAGRAPHS.map((p, i) => (
-            <p key={i} className="bp__para">{p}</p>
+            <>
+              <p key={i} className="bp__para">{p}</p>
+              {i === 4 && (
+                <blockquote key="pullquote" className="bp__pullquote">
+                  Nearly 10 GW of AI compute demand projected in India by end of decade — while grid connection timelines stretch to 5 years or more.
+                </blockquote>
+              )}
+            </>
           ))}
         </div>
 
         {/* CTA */}
         <div className="bp__cta-section">
           <div className="bp__cta-rule" />
+          <p className="bp__cta-context">Currently raising seed round · Distributed AI compute infrastructure, India</p>
           <a href="mailto:invest@dragaura.com" className="bp__cta-btn">
             Connect for Investment
           </a>

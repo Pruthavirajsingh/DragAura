@@ -56,6 +56,66 @@
     opacity    0.14s linear;  /* near-instant so spotlight feels live */
 }
 
+/* ─── Stats strip ───────────────────────────────────── */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0;
+  border: 1px solid #1a1a1a;
+  border-radius: 2px;
+  margin-bottom: 4rem;
+  overflow: hidden;
+
+  opacity: 0;
+  transform: translateY(24px);
+  will-change: opacity, transform;
+}
+
+.stats--on {
+  opacity: 1;
+  transform: translateY(0);
+  transition:
+    opacity   0.7s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.stats__item {
+  padding: 1.6rem 1.4rem;
+  border-right: 1px solid #1a1a1a;
+  opacity: 0;
+  transform: translateY(12px);
+}
+
+.stats__item:last-child { border-right: none; }
+
+.stats--on .stats__item {
+  opacity: 1;
+  transform: translateY(0);
+  transition:
+    opacity   0.6s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: calc(var(--si) * 0.1s + 0.15s);
+}
+
+.stats__value {
+  display: block;
+  font-family: 'Syne', Arial, sans-serif;
+  font-weight: 800;
+  font-size: clamp(1.4rem, 3.5vw, 2rem);
+  letter-spacing: -0.03em;
+  color: #ffffff;
+  margin-bottom: 0.5rem;
+}
+
+.stats__label {
+  display: block;
+  font-family: Arial, sans-serif;
+  font-size: 0.72rem;
+  line-height: 1.5;
+  color: #444;
+  white-space: pre-line;
+}
+
 /* ─── Brand reveal ──────────────────────────────────── */
 .brand {
   margin-top: 9rem;
@@ -102,4 +162,17 @@
   }
   .line--on { filter: blur(0); }
   .brand { margin-top: 5rem; }
+
+  .stats {
+    grid-template-columns: 1fr;
+    margin-bottom: 3rem;
+  }
+
+  .stats__item {
+    border-right: none;
+    border-bottom: 1px solid #1a1a1a;
+    padding: 1.2rem 1rem;
+  }
+
+  .stats__item:last-child { border-bottom: none; }
 }
