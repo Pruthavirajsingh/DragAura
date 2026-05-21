@@ -10,9 +10,14 @@ export default function Navbar() {
   return (
     <>
       <nav className="navbar">
-        <button className="navbar__logo" onClick={() => navigateTo('/')}>
-          DragAura
-        </button>
+        <div className="navbar__left">
+          <button className="navbar__logo" onClick={() => navigateTo('/')}>
+            DragAura
+          </button>
+          <button className="navbar__nav-link" onClick={() => navigateTo('/insights')}>
+            Insights
+          </button>
+        </div>
         <div className="navbar__right">
           <button className="navbar__btn navbar__btn--outline" onClick={() => setShowModal(true)}>
             <span className="navbar__btn-full">Request Product Brief</span>
