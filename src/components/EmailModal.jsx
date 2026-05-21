@@ -78,7 +78,7 @@ export default function EmailModal({ onClose }) {
               {loading ? 'Sending…' : 'Access Brief →'}
             </button>
           </form>
-          <p className="em__note">No spam. One email. Unsubscribe any time.</p>
+          <p className="em__note">Don't worry, we won't spam your inbox! Only Important Details will be shared.</p>
         </div>
 
       </div>
