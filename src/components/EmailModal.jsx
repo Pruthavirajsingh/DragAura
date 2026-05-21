@@ -49,22 +49,37 @@ export default function EmailModal({ onClose }) {
   return (
     <div className="em__overlay" onClick={onClose}>
       <div className="em__box" onClick={(e) => e.stopPropagation()}>
-        <button className="em__close" onClick={onClose}>✕</button>
-        <p className="em__label">Access the infrastructure thesis</p>
-        <p className="em__sublabel">An 8-page analysis of India's AI compute gap and how we're solving it — sent immediately, no spam.</p>
-        <form onSubmit={handleSubmit} className="em__form">
-          <input
-            type="email"
-            className="em__input"
-            placeholder="you@company.com"
-            value={email}
-            onChange={(e) => { setEmail(e.target.value); setError('') }}
-          />
-          {error && <p className="em__error">{error}</p>}
-          <button type="submit" className="em__submit" disabled={loading}>
-            {loading ? 'Sending…' : 'Access Brief →'}
-          </button>
-        </form>
+
+        {/* Document preview header */}
+        <div className="em__header">
+          <div className="em__header-grid" />
+          <div className="em__header-content">
+            <span className="em__doc-tag">Product Brief</span>
+            <p className="em__doc-title">DragAura Infrastructure Thesis</p>
+            <p className="em__doc-meta">V1.0 · 8 pages · May 2025</p>
+          </div>
+        </div>
+
+        {/* Form section */}
+        <div className="em__body">
+          <button className="em__close" onClick={onClose}>✕</button>
+          <p className="em__label">Enter your email for instant access</p>
+          <form onSubmit={handleSubmit} className="em__form">
+            <input
+              type="email"
+              className="em__input"
+              placeholder="you@company.com"
+              value={email}
+              onChange={(e) => { setEmail(e.target.value); setError('') }}
+            />
+            {error && <p className="em__error">{error}</p>}
+            <button type="submit" className="em__submit" disabled={loading}>
+              {loading ? 'Sending…' : 'Access Brief →'}
+            </button>
+          </form>
+          <p className="em__note">No spam. One email. Unsubscribe any time.</p>
+        </div>
+
       </div>
     </div>
   )
