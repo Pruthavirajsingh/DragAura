@@ -35,10 +35,10 @@ export default function Navbar() {
             <span className="navbar__btn-full">Request Product Brief</span>
             <span className="navbar__btn-short">Brief</span>
           </button>
-          <a href="mailto:invest@dragaura.com" className="navbar__btn">
+          <button className="navbar__btn" onClick={() => navigateTo('/invest')}>
             <span className="navbar__btn-full">Connect for Investment</span>
             <span className="navbar__btn-short">Invest</span>
-          </a>
+          </button>
 
           {/* Hamburger */}
           <div className="navbar__menu-wrap" ref={menuRef}>
