@@ -20,7 +20,7 @@ const FAQS = [
   },
   {
     q: 'Is DragAura raising investment?',
-    a: 'Yes. DragAura is currently raising its seed round focused on distributed AI compute infrastructure in India. To learn more or get in touch, reach us at investment@dragaura.in.',
+    a: 'Yes. DragAura is currently raising its pre-seed round focused on distributed AI compute infrastructure in India. To learn more or get in touch, reach us at investment@dragaura.in.',
   },
   {
     q: 'Where can I learn more?',

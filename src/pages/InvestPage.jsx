@@ -69,7 +69,7 @@ export default function InvestPage() {
 
   useSEO({
     title: 'Invest',
-    description: 'DragAura is raising its seed round to build distributed AI compute infrastructure across India. Read the investment thesis.',
+    description: 'DragAura is raising its pre-seed round to build distributed AI compute infrastructure across India. Read the investment thesis.',
     path: '/invest',
   })
 
@@ -81,7 +81,7 @@ export default function InvestPage() {
 
         {/* Header */}
         <div className="iv__header">
-          <p className="iv__eyebrow">Seed Round · DragAura</p>
+          <p className="iv__eyebrow">Pre-Seed Round · DragAura</p>
           <h1 className="iv__heading">The Investment Thesis</h1>
           <div className="iv__rule" />
         </div>
@@ -152,7 +152,7 @@ export default function InvestPage() {
 
         {/* Section: Use of Funds */}
         <div className="iv__section">
-          <p className="iv__section-eyebrow">Use of Seed Round</p>
+          <p className="iv__section-eyebrow">Use of Pre-Seed Round</p>
           <h2 className="iv__section-heading">What we are building with this capital</h2>
           <ul className="iv__funds">
             {SEED_USE.map((item, i) => (
@@ -180,7 +180,7 @@ export default function InvestPage() {
         <div className="iv__cta">
           <div className="iv__cta-rule" />
           <p className="iv__cta-statement">The demand is real.<br />The gap is widening.<br />The infrastructure window is open now.</p>
-          <p className="iv__cta-sub">Currently raising seed round · Distributed AI compute infrastructure, India</p>
+          <p className="iv__cta-sub">Currently raising pre-seed round · Distributed AI compute infrastructure, India</p>
           <a href="mailto:investment@dragaura.in" className="iv__cta-btn">
             Connect with Us
           </a>

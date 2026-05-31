@@ -66,7 +66,7 @@ export default function BriefPage() {
         {/* CTA */}
         <div className="bp__cta-section">
           <div className="bp__cta-rule" />
-          <p className="bp__cta-context">Currently raising seed round · Distributed AI compute infrastructure, India</p>
+          <p className="bp__cta-context">Currently raising pre-seed round · Distributed AI compute infrastructure, India</p>
           <button className="bp__cta-btn" onClick={() => navigateTo('/invest')}>
             Connect for Investment
           </button>
