@@ -12,14 +12,15 @@ const STATS = [
 const CONTENT = [
   { type: 'text', text: "The AI companies got the model right." },
   { type: 'text', text: "They got the infrastructure assumption wrong." },
-  { type: 'text', text: "Training an AI requires massive compute in one place. That part, they solved." },
-  { type: 'text', text: "Running it for a billion users, in real time, across a country, requires something entirely different." },
+  { type: 'text', text: "Training an AI requires massive compute concentrated in one place. That problem, they solved." },
+  { type: 'text', text: "Running it for a billion users — in real time, across a country, at the edge of the network — requires something entirely different." },
   { type: 'text', text: "It requires compute everywhere." },
-  { type: 'text', text: "India is building data centers that look like the ones in Virginia and Oregon." },
+  { type: 'text', text: "India is building data centers that look like the ones in Virginia and Oregon. Hyperscale campuses. Centralized. Power-constrained. Grid connections that take 30 to 36 months to secure." },
   { type: 'chart' },
-  { type: 'text', text: "That is the wrong answer for a country with an uneven grid, concentrated infrastructure, and AI adoption accelerating faster than the power sector can respond." },
-  { type: 'text', text: "The next layer of AI infrastructure in India will not be bigger warehouses." },
-  { type: 'text', text: "It will be distributed. Embedded in buildings, campuses, and towers. Closer to the people using it." },
+  { type: 'text', text: "The result is a compounding gap: AI adoption accelerates, demand concentrates in four metros, and the infrastructure needed to serve the rest of the country falls further behind." },
+  { type: 'quote', text: "DragAura is not built to replace India's hyperscale data centers. Training still needs them. But running AI at national scale — at the latency and reach India's economy demands — does not." },
+  { type: 'text', text: "The next layer of AI infrastructure will not be bigger warehouses." },
+  { type: 'text', text: "It will be distributed. Embedded in telecom towers, commercial buildings, and industrial campuses. Closer to the cities and industries that need it." },
   { type: 'text', text: "That is what DragAura is building." },
   { type: 'stats' },
 ]
@@ -59,6 +60,44 @@ function Line({ text }) {
     <p ref={ref} className={`line${revealed ? ' line--on' : ''}`}>
       {text}
     </p>
+  )
+}
+
+function Pullquote({ text }) {
+  const ref = useRef(null)
+  const [revealed, setRevealed] = useState(false)
+
+  useEffect(() => {
+    const el = ref.current
+    if (!el) return
+
+    const observer = new IntersectionObserver(
+      ([entry]) => { if (entry.isIntersecting) setRevealed(true) },
+      { threshold: 0.15, rootMargin: '0px 0px -60px 0px' }
+    )
+    observer.observe(el)
+
+    const update = () => {
+      const rect = el.getBoundingClientRect()
+      const elCenter = rect.top + rect.height / 2
+      const dist = Math.abs(elCenter - window.innerHeight * 0.5)
+      const range = window.innerHeight * 0.52
+      el.style.setProperty('--spot', Math.max(0.5, 1 - dist / range))
+    }
+
+    window.addEventListener('scroll', update, { passive: true })
+    update()
+
+    return () => {
+      observer.disconnect()
+      window.removeEventListener('scroll', update)
+    }
+  }, [])
+
+  return (
+    <blockquote ref={ref} className={`pullquote${revealed ? ' pullquote--on' : ''}`}>
+      {text}
+    </blockquote>
   )
 }
 
@@ -134,6 +173,7 @@ export default function ScrollReveal() {
         {CONTENT.map((item, i) =>
           item.type === 'chart' ? <DemandChart key={i} /> :
           item.type === 'stats' ? <Stats key={i} /> :
+          item.type === 'quote' ? <Pullquote key={i} text={item.text} /> :
           <Line key={i} text={item.text} />
         )}
         <Brand />

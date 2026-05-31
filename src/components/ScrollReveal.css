@@ -56,6 +56,34 @@
     opacity    0.14s linear;  /* near-instant so spotlight feels live */
 }
 
+/* ─── Pull-quote ────────────────────────────────────── */
+.pullquote {
+  border-left: 2px solid #2a2a2a;
+  padding: 0.3rem 0 0.3rem 1.6rem;
+  margin-bottom: 3rem;
+  font-family: 'Syne', Arial, sans-serif;
+  font-weight: 800;
+  font-size: clamp(1.05rem, 2.5vw, 1.35rem);
+  letter-spacing: -0.02em;
+  line-height: 1.55;
+  color: #ffffff;
+
+  opacity: 0;
+  transform: translateY(44px) scale(0.972);
+  filter: blur(8px);
+  will-change: opacity, transform, filter;
+}
+
+.pullquote--on {
+  opacity: var(--spot, 0.9);
+  transform: translateY(0) scale(1);
+  filter: blur(0);
+  transition:
+    transform  1.05s cubic-bezier(0.16, 1, 0.3, 1),
+    filter     1.05s cubic-bezier(0.16, 1, 0.3, 1),
+    opacity    0.14s linear;
+}
+
 /* ─── Stats strip ───────────────────────────────────── */
 .stats {
   display: grid;
@@ -161,6 +189,12 @@
     filter: blur(5px);
   }
   .line--on { filter: blur(0); }
+  .pullquote {
+    margin-bottom: 2.2rem;
+    padding-left: 1.2rem;
+    filter: blur(5px);
+  }
+  .pullquote--on { filter: blur(0); }
   .brand { margin-top: 5rem; }
 
   .stats {
