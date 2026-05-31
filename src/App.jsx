@@ -7,6 +7,7 @@ import FAQ from './components/FAQ.jsx'
 import BriefPage from './pages/BriefPage.jsx'
 import InsightsPage from './pages/InsightsPage.jsx'
 import ArticlePage from './pages/ArticlePage.jsx'
+import InvestPage from './pages/InvestPage.jsx'
 
 function Home() {
   return (
@@ -27,6 +28,7 @@ function AnimatedRoutes() {
       <Route path="/brief" element={<PageWrapper><BriefPage /></PageWrapper>} />
       <Route path="/insights" element={<PageWrapper><InsightsPage /></PageWrapper>} />
       <Route path="/insights/:slug" element={<PageWrapper><ArticlePage /></PageWrapper>} />
+      <Route path="/invest" element={<PageWrapper><InvestPage /></PageWrapper>} />
     </Routes>
   )
 }

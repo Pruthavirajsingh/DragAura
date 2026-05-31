@@ -67,9 +67,9 @@ export default function BriefPage() {
         <div className="bp__cta-section">
           <div className="bp__cta-rule" />
           <p className="bp__cta-context">Currently raising seed round · Distributed AI compute infrastructure, India</p>
-          <a href="mailto:invest@dragaura.com" className="bp__cta-btn">
+          <button className="bp__cta-btn" onClick={() => navigateTo('/invest')}>
             Connect for Investment
-          </a>
+          </button>
           <p className="bp__follow-label">Stay connected, follow our journey</p>
           <div className="bp__socials">
             <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer"

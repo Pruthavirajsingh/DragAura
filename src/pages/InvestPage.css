@@ -1,0 +1,367 @@
+.iv {
+  background: #080808;
+  min-height: 100vh;
+  color: #ffffff;
+  font-family: Arial, sans-serif;
+}
+
+.iv__back {
+  position: fixed;
+  top: 1.4rem;
+  left: 2rem;
+  background: none;
+  border: none;
+  color: #444;
+  font-family: Arial, sans-serif;
+  font-weight: bold;
+  font-size: 0.8rem;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  z-index: 50;
+  transition: color 0.2s;
+}
+.iv__back:hover { color: #ffffff; }
+
+.iv__inner {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 7rem 2.5rem 6rem;
+}
+
+/* ─── Header ─── */
+.iv__eyebrow {
+  font-family: 'Syne', Arial, sans-serif;
+  font-weight: 800;
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #333;
+  margin-bottom: 0.7rem;
+}
+
+.iv__heading {
+  font-family: 'Syne', Arial, sans-serif;
+  font-weight: 800;
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  color: #ffffff;
+  margin-bottom: 2rem;
+}
+
+.iv__rule {
+  width: 48px;
+  height: 2px;
+  background: #2a2a2a;
+  margin-bottom: 3rem;
+}
+
+/* ─── Hook ─── */
+.iv__hook {
+  font-size: 1.08rem;
+  line-height: 1.85;
+  color: #aaaaaa;
+  margin-bottom: 3.5rem;
+}
+
+/* ─── Stats ─── */
+.iv__stats {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  border: 1px solid #1a1a1a;
+  border-radius: 2px;
+  overflow: hidden;
+  margin-bottom: 5rem;
+}
+
+.iv__stat {
+  padding: 1.8rem 1.6rem;
+  border-right: 1px solid #1a1a1a;
+  border-bottom: 1px solid #1a1a1a;
+}
+
+.iv__stat:nth-child(2),
+.iv__stat:nth-child(4) { border-right: none; }
+
+.iv__stat:nth-child(3),
+.iv__stat:nth-child(4) { border-bottom: none; }
+
+.iv__stat-value {
+  display: block;
+  font-family: 'Syne', Arial, sans-serif;
+  font-weight: 800;
+  font-size: clamp(1.6rem, 4vw, 2.4rem);
+  letter-spacing: -0.03em;
+  color: #ffffff;
+  margin-bottom: 0.5rem;
+}
+
+.iv__stat-label {
+  display: block;
+  font-family: Arial, sans-serif;
+  font-size: 0.72rem;
+  line-height: 1.5;
+  color: #444;
+}
+
+/* ─── Sections ─── */
+.iv__section {
+  margin-bottom: 4.5rem;
+}
+
+.iv__section-eyebrow {
+  font-family: 'Syne', Arial, sans-serif;
+  font-weight: 800;
+  font-size: 0.65rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #333;
+  margin-bottom: 0.6rem;
+}
+
+.iv__section-heading {
+  font-family: 'Syne', Arial, sans-serif;
+  font-weight: 800;
+  font-size: clamp(1.3rem, 3vw, 1.75rem);
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  color: #ffffff;
+  margin-bottom: 1.6rem;
+}
+
+.iv__para {
+  font-size: 0.96rem;
+  line-height: 1.85;
+  color: #aaaaaa;
+  margin-bottom: 1.2rem;
+}
+
+/* ─── Pull-quote ─── */
+.iv__pullquote {
+  border-left: 2px solid #2a2a2a;
+  padding: 0.3rem 0 0.3rem 1.6rem;
+  margin: 2rem 0 0;
+  font-family: 'Syne', Arial, sans-serif;
+  font-weight: 800;
+  font-size: clamp(1rem, 2.2vw, 1.2rem);
+  letter-spacing: -0.02em;
+  line-height: 1.55;
+  color: #ffffff;
+}
+
+/* ─── Workloads ─── */
+.iv__workloads {
+  display: flex;
+  flex-direction: column;
+  margin-top: 1rem;
+}
+
+.iv__workload {
+  display: flex;
+  flex-direction: column;
+  padding: 1.2rem 0;
+  border-top: 1px solid #1a1a1a;
+  gap: 0.3rem;
+}
+
+.iv__workload:last-child { border-bottom: 1px solid #1a1a1a; }
+
+.iv__workload-name {
+  font-family: 'Syne', Arial, sans-serif;
+  font-weight: 800;
+  font-size: 0.9rem;
+  color: #ffffff;
+  letter-spacing: -0.01em;
+}
+
+.iv__workload-note {
+  font-size: 0.8rem;
+  color: #555;
+  line-height: 1.5;
+}
+
+/* ─── Value Props ─── */
+.iv__props {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin-top: 1rem;
+}
+
+.iv__prop {
+  padding: 1.6rem;
+  border: 1px solid #1a1a1a;
+  border-bottom: none;
+}
+
+.iv__prop:last-child { border-bottom: 1px solid #1a1a1a; }
+
+.iv__prop-who {
+  font-family: 'Syne', Arial, sans-serif;
+  font-weight: 800;
+  font-size: 0.82rem;
+  letter-spacing: 0.02em;
+  color: #ffffff;
+  margin-bottom: 0.6rem;
+  text-transform: uppercase;
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+}
+
+.iv__prop-body {
+  font-size: 0.88rem;
+  line-height: 1.75;
+  color: #777;
+}
+
+/* ─── Use of Funds ─── */
+.iv__funds {
+  list-style: none;
+  padding: 0;
+  margin: 1rem 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.iv__fund-item {
+  padding: 1.1rem 0;
+  border-top: 1px solid #1a1a1a;
+  font-size: 0.92rem;
+  line-height: 1.7;
+  color: #aaaaaa;
+  padding-left: 1rem;
+  position: relative;
+}
+
+.iv__fund-item::before {
+  content: '—';
+  position: absolute;
+  left: 0;
+  color: #2a2a2a;
+  font-weight: bold;
+}
+
+.iv__fund-item:last-child {
+  border-bottom: 1px solid #1a1a1a;
+}
+
+/* ─── Risks ─── */
+.iv__risks {
+  display: flex;
+  flex-direction: column;
+  margin-top: 1.2rem;
+  gap: 0;
+}
+
+.iv__risk {
+  padding: 1.2rem 0;
+  border-top: 1px solid #1a1a1a;
+}
+
+.iv__risk:last-child { border-bottom: 1px solid #1a1a1a; }
+
+.iv__risk-name {
+  font-family: 'Syne', Arial, sans-serif;
+  font-weight: 800;
+  font-size: 0.84rem;
+  color: #cccccc;
+  margin-bottom: 0.4rem;
+  letter-spacing: -0.01em;
+}
+
+.iv__risk-note {
+  font-size: 0.82rem;
+  line-height: 1.7;
+  color: #555;
+}
+
+/* ─── CTA ─── */
+.iv__cta {
+  margin-top: 5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.2rem;
+}
+
+.iv__cta-rule {
+  width: 100%;
+  height: 1px;
+  background: #1e1e1e;
+  margin-bottom: 1rem;
+}
+
+.iv__cta-statement {
+  font-family: 'Syne', Arial, sans-serif;
+  font-weight: 800;
+  font-size: clamp(1.4rem, 3.5vw, 2rem);
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+  color: #ffffff;
+}
+
+.iv__cta-sub {
+  font-size: 0.78rem;
+  color: #444;
+  letter-spacing: 0.02em;
+}
+
+.iv__cta-btn {
+  font-family: Arial, sans-serif;
+  font-weight: bold;
+  font-size: 0.85rem;
+  letter-spacing: 0.05em;
+  color: #000000;
+  background: #ffffff;
+  padding: 0.75rem 1.8rem;
+  text-decoration: none;
+  border-radius: 2px;
+  transition: background 0.2s;
+  margin-top: 0.4rem;
+}
+
+.iv__cta-btn:hover { background: #e0e0e0; }
+
+.iv__cta-email {
+  font-size: 0.78rem;
+  color: #333;
+}
+
+.iv__email-link {
+  color: #444;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.iv__email-link:hover { color: #aaaaaa; }
+
+.iv__brand {
+  font-family: 'Syne', Arial, sans-serif;
+  font-weight: 800;
+  font-size: 1rem;
+  letter-spacing: -0.02em;
+  color: #1e1e1e;
+  margin-top: 2rem;
+}
+
+/* ─── Mobile ─── */
+@media (max-width: 600px) {
+  .iv__inner { padding: 5.5rem 1.4rem 4rem; }
+  .iv__back  { left: 1.4rem; top: 1rem; }
+
+  .iv__stats {
+    grid-template-columns: 1fr;
+  }
+
+  .iv__stat {
+    border-right: none;
+    border-bottom: 1px solid #1a1a1a;
+  }
+
+  .iv__stat:last-child { border-bottom: none; }
+
+  .iv__prop { padding: 1.2rem; }
+
+  .iv__cta-btn { font-size: 0.78rem; padding: 0.65rem 1.4rem; }
+}
