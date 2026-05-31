@@ -1,6 +1,6 @@
 import { useEffect } from 'react'
 
-const DEFAULT_TITLE = 'DragAura — Distributed AI Infrastructure for India'
+const DEFAULT_TITLE = 'DragAura, Distributed AI Infrastructure for India'
 const DEFAULT_DESC  = 'DragAura builds distributed AI compute infrastructure for India, enabling low-latency AI inference at the edge across cities, industries, and institutions.'
 const BASE_URL      = 'https://dragaura.com'
 

@@ -56,7 +56,7 @@ export default function BriefPage() {
               <p key={i} className="bp__para">{p}</p>
               {i === 4 && (
                 <blockquote key="pullquote" className="bp__pullquote">
-                  Nearly 10 GW of AI compute demand projected in India by end of decade — while grid connection timelines stretch to 5 years or more.
+                  Nearly 10 GW of AI compute demand projected in India by end of decade, while grid connection timelines stretch to 5 years or more.
                 </blockquote>
               )}
             </>

@@ -5,7 +5,7 @@ import './InvestPage.css'
 
 const STATS = [
   { value: '7.9 GW', label: 'India compute supply gap by 2030' },
-  { value: '35%',    label: 'AI inference CAGR — fastest growing workload' },
+  { value: '35%',    label: 'AI inference CAGR, fastest growing workload' },
   { value: '600K+',  label: 'Telecom towers as ready deployment substrate' },
   { value: '30–36',  label: 'Months for a new hyperscale grid connection' },
 ]
@@ -28,7 +28,7 @@ const VALUE_PROPS = [
   },
   {
     who: 'Building & Tower Owners',
-    body: 'Existing grid connections become productive assets. DragAura installs, operates, and maintains compute infrastructure at partner sites — generating new revenue from capacity that was already paid for.',
+    body: 'Existing grid connections become productive assets. DragAura installs, operates, and maintains compute infrastructure at partner sites, generating new revenue from capacity that was already paid for.',
   },
   {
     who: 'Investors',
@@ -37,11 +37,11 @@ const VALUE_PROPS = [
 ]
 
 const SEED_USE = [
-  'First pilot deployment — 10-node distributed fleet across 3 cities',
-  'Orchestration software — the scheduling and routing layer that makes nodes behave as a single cloud',
-  'Anchor customer acquisition — signed enterprise pilots before broader fleet expansion',
-  'Site partnership development — telecom tower and commercial building agreements',
-  'Core team — infrastructure engineering, operations, and enterprise sales',
+  'First pilot deployment, 10-node distributed fleet across 3 cities',
+  'Orchestration software, the scheduling and routing layer that makes nodes behave as a single cloud',
+  'Anchor customer acquisition, signed enterprise pilots before broader fleet expansion',
+  'Site partnership development, telecom tower and commercial building agreements',
+  'Core team, infrastructure engineering, operations, and enterprise sales',
 ]
 
 const RISKS = [
@@ -55,7 +55,7 @@ const RISKS = [
   },
   {
     risk: 'Regulatory environment',
-    note: "India's data localisation trend is a tailwind, not a headwind — distributed sovereign compute is what policy increasingly requires.",
+    note: "India's data localisation trend is a tailwind, not a headwind, distributed sovereign compute is what policy increasingly requires.",
   },
   {
     risk: 'Hardware supply chain',
@@ -88,7 +88,7 @@ export default function InvestPage() {
 
         {/* Hook */}
         <p className="iv__hook">
-          India's AI adoption is accelerating faster than its power sector can respond. The infrastructure required to serve that demand — low-latency, geographically distributed, data-resident — does not yet exist. DragAura is building it.
+          India's AI adoption is accelerating faster than its power sector can respond. The infrastructure required to serve that demand, low-latency, geographically distributed, data-resident, does not yet exist. DragAura is building it.
         </p>
 
         {/* Stats */}
@@ -106,9 +106,9 @@ export default function InvestPage() {
           <p className="iv__section-eyebrow">The Problem</p>
           <h2 className="iv__section-heading">The hyperscaler model does not work for India</h2>
           <p className="iv__para">India's installed data center capacity stood at 1.26 gigawatts in early 2025. Conservative projections require 9.2 gigawatts by 2030. The gap is not being closed by existing plans.</p>
-          <p className="iv__para">Building that capacity through large hyperscale campuses requires grid connections that take 30 to 36 months to secure, transmission infrastructure that does not yet exist, and cooling water in regions where water is already constrained. Over $60 billion in foreign AI infrastructure has entered India between 2019 and 2024 — yet the compute remains concentrated in four metros, inaccessible to the industries and cities where AI adoption is actually growing.</p>
+          <p className="iv__para">Building that capacity through large hyperscale campuses requires grid connections that take 30 to 36 months to secure, transmission infrastructure that does not yet exist, and cooling water in regions where water is already constrained. Over $60 billion in foreign AI infrastructure has entered India between 2019 and 2024, yet the compute remains concentrated in four metros, inaccessible to the industries and cities where AI adoption is actually growing.</p>
           <blockquote className="iv__pullquote">
-            DragAura is not built to replace hyperscale data centers. Training still needs them. But running AI at national scale — at the latency and reach India's economy demands — does not.
+            DragAura is not built to replace hyperscale data centers. Training still needs them. But running AI at national scale, at the latency and reach India's economy demands, does not.
           </blockquote>
         </div>
 
@@ -116,7 +116,7 @@ export default function InvestPage() {
         <div className="iv__section">
           <p className="iv__section-eyebrow">The Unlock</p>
           <h2 className="iv__section-heading">India already has the substrate</h2>
-          <p className="iv__para">India has over 600,000 telecom towers, 1.4 million commercial buildings, and 37 designated Smart Cities — each with existing grid connections, structural capacity, and physical presence in the cities and industrial corridors where AI demand is growing.</p>
+          <p className="iv__para">India has over 600,000 telecom towers, 1.4 million commercial buildings, and 37 designated Smart Cities, each with existing grid connections, structural capacity, and physical presence in the cities and industrial corridors where AI demand is growing.</p>
           <p className="iv__para">DragAura deploys modular compute nodes across this existing infrastructure. No new transmission lines. No 30-month interconnection queue. No single point of failure. Each node adds capacity incrementally, coordinated through a fleet orchestration layer that routes inference workloads based on latency, availability, and data residency requirements.</p>
           <p className="iv__para">The deployment model is capital-efficient by design: we are not building the infrastructure, we are activating it.</p>
         </div>
@@ -125,7 +125,7 @@ export default function InvestPage() {
         <div className="iv__section">
           <p className="iv__section-eyebrow">Target Workloads</p>
           <h2 className="iv__section-heading">Best suited for workloads that need to be close</h2>
-          <p className="iv__para">DragAura targets workloads that benefit from geographic distribution, low latency, and data residency — the workloads hyperscale cannot serve fast enough or close enough.</p>
+          <p className="iv__para">DragAura targets workloads that benefit from geographic distribution, low latency, and data residency, the workloads hyperscale cannot serve fast enough or close enough.</p>
           <div className="iv__workloads">
             {WORKLOADS.map((w, i) => (
               <div key={i} className="iv__workload">

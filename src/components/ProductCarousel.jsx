@@ -1,9 +1,9 @@
 import './ProductCarousel.css'
 
 const IMAGES = [
-  { src: '/images/Dragaura Product 1.webp', alt: 'DragAura compute node — front view' },
-  { src: '/images/Dragaura Product 2.webp', alt: 'DragAura compute node — angle view' },
-  { src: '/images/Dragaura Product 3.webp', alt: 'DragAura compute node — detail view' },
+  { src: '/images/Dragaura Product 1.webp', alt: 'DragAura compute node,front view' },
+  { src: '/images/Dragaura Product 2.webp', alt: 'DragAura compute node,angle view' },
+  { src: '/images/Dragaura Product 3.webp', alt: 'DragAura compute node,detail view' },
 ]
 
 export default function ProductCarousel() {

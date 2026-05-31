@@ -87,7 +87,7 @@ export default function DemandChart() {
 
   return (
     <div ref={wrapRef} className={`dc${on ? ' dc--on' : ''}`}>
-      <p className="dc__title">India — data centre power demand (GW), 2019 – 2030</p>
+      <p className="dc__title">India, data centre power demand (GW), 2019 – 2030</p>
 
       <div className="dc__wrap" onMouseMove={onMove} onMouseLeave={() => setTip(null)}>
         <svg ref={svgRef} viewBox={`0 0 ${VW} ${VH}`} className="dc__svg">
