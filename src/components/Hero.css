@@ -1,0 +1,102 @@
+.hero {
+  min-height: 100vh;
+  padding: 9rem 0 5rem;
+  background: #080808;
+}
+
+.hero__inner {
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 3rem;
+}
+
+.hero__title {
+  font-family: 'Syne', Arial, sans-serif;
+  font-weight: 800;
+  font-size: clamp(2.6rem, 6.4vw, 5.4rem);
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+  color: #ffffff;
+  max-width: 16ch;
+  margin-bottom: 1.6rem;
+}
+
+.hero__sub {
+  font-family: Arial, sans-serif;
+  font-size: clamp(1.05rem, 2.2vw, 1.4rem);
+  line-height: 1.5;
+  letter-spacing: -0.01em;
+  color: #ffffff;
+  /* No width cap: one line on desktop, wraps naturally on narrow/phone screens */
+  max-width: none;
+}
+
+/* ─── Five Ws ─── */
+.hero__ws {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  margin-top: 4.5rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.hero__w {
+  padding: 1.8rem 1.5rem;
+  border-left: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.hero__w:first-child {
+  border-left: none;
+  padding-left: 0;
+}
+
+.hero__w-q {
+  display: block;
+  font-family: 'Syne', Arial, sans-serif;
+  font-weight: 800;
+  font-size: 1.15rem;
+  letter-spacing: -0.01em;
+  color: #ffffff;
+  margin-bottom: 1rem;
+}
+
+.hero__w-a {
+  font-family: Arial, sans-serif;
+  font-size: 0.84rem;
+  line-height: 1.6;
+  color: #ffffff;
+}
+
+/* ─── Tablet ─── */
+@media (max-width: 900px) {
+  .hero__ws {
+    grid-template-columns: repeat(2, 1fr);
+    border-bottom: none;
+  }
+  .hero__w {
+    border-left: 1px solid rgba(255, 255, 255, 0.16);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+    padding-left: 1.5rem;
+  }
+  .hero__w:first-child { padding-left: 1.5rem; }
+  .hero__w:nth-child(odd) { border-left: none; padding-left: 0; }
+}
+
+/* ─── Mobile ─── */
+@media (max-width: 560px) {
+  .hero__inner { padding: 0 1.4rem; }
+  .hero { padding-top: 7rem; }
+  .hero__ws {
+    grid-template-columns: 1fr;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+  }
+  .hero__w,
+  .hero__w:first-child,
+  .hero__w:nth-child(odd) {
+    border-left: none;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+    padding: 1.5rem 0;
+  }
+  .hero__w:last-child { border-bottom: none; }
+}

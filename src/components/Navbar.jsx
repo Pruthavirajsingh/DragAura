@@ -4,12 +4,16 @@ import { useTransitionNavigate } from '../hooks/useTransitionNavigate.js'
 import './Navbar.css'
 
 const NAV_LINKS = [
-  { label: 'Insights', path: '/insights' },
+  { label: 'The Brief', path: '/brief' },
+  { label: 'The Mission', path: '/mission' },
+  { label: 'Publish', path: '/publish' },
+  { label: 'Join the team', path: '/join' },
 ]
 
 export default function Navbar() {
   const [showModal, setShowModal] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
+  const [scrolled, setScrolled] = useState(false)
   const navigateTo = useTransitionNavigate()
   const menuRef = useRef(null)
 
@@ -22,25 +26,43 @@ export default function Navbar() {
     return () => document.removeEventListener('mousedown', close)
   }, [menuOpen])
 
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 24)
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
+
   const go = (path) => { setMenuOpen(false); navigateTo(path) }
 
   return (
     <>
-      <nav className="navbar">
+      <nav className={`navbar${scrolled ? ' navbar--scrolled' : ''}`}>
         <button className="navbar__logo" onClick={() => navigateTo('/')}>
           DragAura
         </button>
         <div className="navbar__right">
+          {/* Inline links (desktop) */}
+          <div className="navbar__links">
+            {NAV_LINKS.map((link) => (
+              <button key={link.path} className="navbar__link" onClick={() => navigateTo(link.path)}>
+                <span className="navbar__plus">+</span>{link.label}
+              </button>
+            ))}
+          </div>
+
           <button className="navbar__btn navbar__btn--outline" onClick={() => setShowModal(true)}>
-            <span className="navbar__btn-full">Request Product Brief</span>
-            <span className="navbar__btn-short">Brief</span>
+            <span className="navbar__plus">+</span>
+            <span className="navbar__btn-full">Follow the work</span>
+            <span className="navbar__btn-short">Follow</span>
           </button>
-          <button className="navbar__btn" onClick={() => navigateTo('/invest')}>
-            <span className="navbar__btn-full">Connect for Investment</span>
-            <span className="navbar__btn-short">Invest</span>
+          <button className="navbar__btn" onClick={() => navigateTo('/research')}>
+            <span className="navbar__plus">+</span>
+            <span className="navbar__btn-full">Read the Research</span>
+            <span className="navbar__btn-short">Research</span>
           </button>
 
-          {/* Hamburger */}
+          {/* Hamburger (mobile) */}
           <div className="navbar__menu-wrap" ref={menuRef}>
             <button
               className={`navbar__hamburger${menuOpen ? ' navbar__hamburger--open' : ''}`}
@@ -55,7 +77,7 @@ export default function Navbar() {
               <div className="navbar__menu">
                 {NAV_LINKS.map((link) => (
                   <button key={link.path} className="navbar__menu-item" onClick={() => go(link.path)}>
-                    {link.label}
+                    <span className="navbar__plus">+</span>{link.label}
                   </button>
                 ))}
               </div>

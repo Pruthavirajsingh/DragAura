@@ -28,6 +28,27 @@ body {
   border-radius: 2px;
 }
 
+/* ─── Image placeholder (temporary, until real defence imagery is added) ─── */
+.ph {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background:
+    repeating-linear-gradient(45deg, #0d0d0d, #0d0d0d 14px, #131313 14px, #131313 28px);
+  border: 1px solid #1d1d1d;
+  color: #ffffff;
+}
+.ph::after {
+  content: attr(data-ph);
+  padding: 0.6rem 1.1rem;
+  font-family: Arial, sans-serif;
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-align: center;
+  line-height: 1.6;
+}
+
 /* ─── Page exit transition (enter is handled per-route in PageWrapper) ─── */
 @keyframes page-exit {
   from { opacity: 1; transform: translateY(0); }

@@ -8,6 +8,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
+  padding: 1.5rem;
   animation: em-fade-in 0.2s ease;
 }
 
@@ -17,11 +18,13 @@
 }
 
 .em__box {
+  position: relative;
   width: 100%;
-  max-width: 520px;
-  border: 1px solid #1e1e1e;
-  border-radius: 6px;
-  overflow: hidden;
+  max-width: 460px;
+  background: #0e0e0e;
+  border: 1px solid #232323;
+  border-radius: 8px;
+  padding: 2.2rem 2rem 1.9rem;
   animation: em-slide-up 0.32s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -30,149 +33,53 @@
   to   { transform: translateY(0);    opacity: 1; }
 }
 
-/* ─── Document header ─── */
-.em__header {
-  position: relative;
-  overflow: hidden;
-}
-
-.em__header-img {
-  width: 100%;
-  height: auto;
-  display: block;
-}
-
-.em__header-fade {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(to bottom, transparent 55%, rgba(0,0,0,0.82) 100%);
-}
-
-.em__header-content {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  z-index: 1;
-  padding: 0 1.6rem 1.4rem;
-}
-
-.em__doc-tag {
-  display: block;
-  font-family: Arial, sans-serif;
-  font-size: 0.65rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: rgba(255,255,255,0.35);
-  margin-bottom: 0.35rem;
-}
-
-.em__doc-title {
-  font-family: 'Syne', Arial, sans-serif;
-  font-weight: 800;
-  font-size: 1.1rem;
-  letter-spacing: -0.02em;
-  color: #ffffff;
-  line-height: 1.2;
-  margin-bottom: 0.3rem;
-}
-
-.em__doc-meta {
-  font-family: Arial, sans-serif;
-  font-size: 0.72rem;
-  color: rgba(255,255,255,0.3);
-  letter-spacing: 0.02em;
-}
-
-/* ─── Form section ─── */
-.em__body {
-  position: relative;
-  background: #0e0e0e;
-  padding: 1.6rem 1.6rem 1.4rem;
-}
-
 .em__close {
   position: absolute;
-  top: 1rem;
-  right: 1.2rem;
+  top: 1.1rem;
+  right: 1.3rem;
   background: none;
   border: none;
-  color: #333;
-  font-size: 0.85rem;
+  color: #ffffff;
+  font-size: 0.9rem;
   cursor: pointer;
   line-height: 1;
-  transition: color 0.15s;
+  opacity: 0.5;
+  transition: opacity 0.15s;
 }
 
-.em__close:hover { color: #fff; }
+.em__close:hover { opacity: 1; }
 
-.em__label {
-  font-family: Arial, sans-serif;
-  font-weight: bold;
-  font-size: 0.85rem;
-  color: #aaaaaa;
-  margin-bottom: 1rem;
-  line-height: 1.4;
-  padding-right: 1.5rem;
-}
-
-.em__form {
-  display: flex;
-  flex-direction: column;
-  gap: 0.6rem;
-}
-
-.em__input {
-  font-family: Arial, sans-serif;
-  font-size: 0.88rem;
-  background: #080808;
-  border: 1px solid #222;
+.em__eyebrow {
+  font-family: 'Syne', Arial, sans-serif;
+  font-weight: 800;
+  font-size: 0.68rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
   color: #ffffff;
-  padding: 0.7rem 0.9rem;
-  outline: none;
-  border-radius: 3px;
-  transition: border-color 0.2s;
+  opacity: 0.55;
+  margin-bottom: 0.8rem;
 }
 
-.em__input:focus { border-color: #444; }
-.em__input::placeholder { color: #333; }
+.em__title {
+  font-family: 'Syne', Arial, sans-serif;
+  font-weight: 800;
+  font-size: 1.5rem;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  color: #ffffff;
+  margin-bottom: 0.9rem;
+}
 
-.em__error {
+.em__text {
   font-family: Arial, sans-serif;
-  font-size: 0.73rem;
-  color: #ff5555;
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: #ffffff;
+  opacity: 0.7;
+  margin-bottom: 1.6rem;
 }
 
-.em__submit {
-  font-family: Arial, sans-serif;
-  font-weight: bold;
-  font-size: 0.8rem;
-  letter-spacing: 0.05em;
-  background: #ffffff;
-  color: #000000;
-  border: none;
-  padding: 0.72rem 1.2rem;
-  cursor: pointer;
-  border-radius: 3px;
-  transition: background 0.2s;
-}
-
-.em__submit:hover  { background: #e8e8e8; }
-.em__submit:disabled { opacity: 0.5; cursor: not-allowed; }
-
-.em__note {
-  font-family: Arial, sans-serif;
-  font-size: 0.7rem;
-  color: #2e2e2e;
-  margin-top: 0.9rem;
-  letter-spacing: 0.01em;
-}
-
-/* ─── Mobile ─── */
-@media (max-width: 640px) {
-  .em__box {
-    max-width: calc(100vw - 2rem);
-  }
-
-  .em__doc-title { font-size: 1rem; }
+@media (max-width: 480px) {
+  .em__box { padding: 1.9rem 1.4rem 1.5rem; }
+  .em__title { font-size: 1.3rem; }
 }

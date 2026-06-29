@@ -1,8 +1,9 @@
 import { useEffect } from 'react'
 
-const DEFAULT_TITLE = 'DragAura, Distributed AI Infrastructure for India'
-const DEFAULT_DESC  = 'DragAura builds distributed AI compute infrastructure for India, enabling low-latency AI inference at the edge across cities, industries, and institutions.'
+const DEFAULT_TITLE = 'DragAura, A Sovereign Defence Knowledge Institution'
+const DEFAULT_DESC  = 'DragAura studies how the world\'s defence technology is built and releases that knowledge responsibly, on vetted request, to qualified Indian engineers, startups, and institutions.'
 const BASE_URL      = 'https://dragaura.com'
+const DEFAULT_IMAGE = `${BASE_URL}/og-image.svg`
 
 function setMeta(name, value, attr = 'name') {
   let el = document.querySelector(`meta[${attr}="${name}"]`)
@@ -28,7 +29,7 @@ export function useSEO({ title, description, path, image }) {
   useEffect(() => {
     const fullTitle = title ? `${title} | DragAura` : DEFAULT_TITLE
     const desc      = description || DEFAULT_DESC
-    const img       = image || `${BASE_URL}/images/Dragaura%20Product%201.webp`
+    const img       = image || DEFAULT_IMAGE
 
     document.title = fullTitle
 

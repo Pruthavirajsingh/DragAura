@@ -10,6 +10,18 @@
   padding: 1.1rem 2.5rem;
   background: linear-gradient(to bottom, rgba(8,8,8,0.85) 0%, transparent 100%);
   backdrop-filter: blur(0px);
+  border-bottom: 1px solid transparent;
+  transition: background 0.3s ease, padding 0.3s ease, border-color 0.3s ease,
+              backdrop-filter 0.3s ease;
+}
+
+/* Solidifies once the page is scrolled */
+.navbar--scrolled {
+  padding-top: 0.85rem;
+  padding-bottom: 0.85rem;
+  background: rgba(8, 8, 8, 0.92);
+  backdrop-filter: blur(14px);
+  border-bottom-color: #1a1a1a;
 }
 
 .navbar__logo {
@@ -49,7 +61,7 @@
   display: block;
   width: 18px;
   height: 1.5px;
-  background: rgba(255,255,255,0.45);
+  background: #ffffff;
   border-radius: 1px;
   transition: background 0.2s, transform 0.25s, opacity 0.2s;
   transform-origin: center;
@@ -98,7 +110,7 @@
   font-weight: bold;
   font-size: 0.8rem;
   letter-spacing: 0.03em;
-  color: #888;
+  color: #ffffff;
   background: none;
   border: none;
   border-radius: 2px;
@@ -117,9 +129,50 @@
   gap: 1.2rem;
 }
 
+/* Inline nav links (desktop) */
+.navbar__links {
+  display: flex;
+  align-items: center;
+  gap: 1.6rem;
+  margin-right: 0.5rem;
+}
+
+.navbar__link {
+  font-family: Arial, sans-serif;
+  font-weight: bold;
+  font-size: 0.8rem;
+  letter-spacing: 0.03em;
+  color: #ffffff;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  transition: color 0.18s ease;
+}
+
+.navbar__link:hover { color: #ffffff; }
+
+/* Plus sign beside nav items */
+.navbar__plus {
+  display: inline-block;
+  margin-right: 0.45em;
+  font-weight: 700;
+  opacity: 0.85;
+}
+
+/* Desktop shows inline links, hides hamburger */
+@media (min-width: 721px) {
+  .navbar__menu-wrap { display: none; }
+}
+
+/* Mobile shows hamburger, hides inline links */
+@media (max-width: 720px) {
+  .navbar__links { display: none; }
+}
+
 /* Social icons */
 .navbar__icon {
-  color: rgba(255, 255, 255, 0.45);
+  color: #ffffff;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -156,12 +209,12 @@
 .navbar__btn--outline {
   background: transparent;
   color: #ffffff;
-  border: 1px solid rgba(255, 255, 255, 0.35);
+  border: 1px solid #ffffff;
 }
 
 .navbar__btn--outline:hover {
   background: rgba(255, 255, 255, 0.08);
-  border-color: rgba(255, 255, 255, 0.6);
+  border-color: #ffffff;
 }
 
 /* Short labels hidden on desktop, shown on mobile */
