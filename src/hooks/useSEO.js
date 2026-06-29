@@ -1,7 +1,7 @@
 import { useEffect } from 'react'
 
-const DEFAULT_TITLE = 'DragAura, A Sovereign Defence Knowledge Institution'
-const DEFAULT_DESC  = 'DragAura studies how the world\'s defence technology is built and releases that knowledge responsibly, on vetted request, to qualified Indian engineers, startups, and institutions.'
+const DEFAULT_TITLE = 'DragAura, Open-Source Defence-Tech Intelligence'
+const DEFAULT_DESC  = 'DragAura is a sovereign, open-source defence-tech intelligence entity. We study, from open and declassified sources, the capabilities that shape modern conflict and how the systems behind them are engineered.'
 const BASE_URL      = 'https://dragaura.com'
 const DEFAULT_IMAGE = `${BASE_URL}/og-image.svg`
 

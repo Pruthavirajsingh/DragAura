@@ -68,7 +68,7 @@ export default function Newsletter({ variant = 'block' }) {
       </form>
       {state === 'error'
         ? <p className="nl__hint nl__hint--error">Please enter a valid email address.</p>
-        : <p className="nl__hint">Be first to read how the world&rsquo;s defence is engineered. No spam, ever.</p>}
+        : <p className="nl__hint">Be first to read our open-source defence-tech intelligence. No spam, ever.</p>}
     </div>
   )
 }

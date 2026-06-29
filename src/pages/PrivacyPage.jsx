@@ -6,7 +6,7 @@ export default function PrivacyPage() {
       <p className="pg__updated">Last updated: June 2026</p>
 
       <p className="pg__p">
-        DragAura is an institution in formation. This policy is deliberately short, because we
+        DragAura is an entity in formation. This policy is deliberately short, because we
         collect very little, and we intend to keep it that way.
       </p>
 
@@ -38,7 +38,7 @@ export default function PrivacyPage() {
 
       <h2 className="pg__h">Changes</h2>
       <p className="pg__p">
-        If this policy changes as the institution grows, we will update the date above and post
+        If this policy changes as the entity grows, we will update the date above and post
         the new version here.
       </p>
     </Page>

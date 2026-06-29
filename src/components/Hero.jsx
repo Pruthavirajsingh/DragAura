@@ -3,23 +3,23 @@ import './Hero.css'
 const FIVE_WS = [
   {
     w: 'Why',
-    a: 'Every nation that builds its own defence begins from almost nothing, relearning what the world already knows. We exist to change that for India.',
+    a: 'A great deal of the knowledge needed to understand modern defence is already public, yet it is scattered, uneven, and organised for no one. So nations still begin from zero. We exist to change that.',
   },
   {
     w: 'What',
-    a: 'We study how the world\'s defence technology is engineered, drawn only from open and declassified sources, and organise it into knowledge builders can use.',
+    a: 'We study, from open and declassified sources only, the capabilities that shape modern conflict and how the systems behind them are engineered.',
   },
   {
     w: 'Who',
-    a: 'For Indian engineers, startups, research labs, and institutions building toward self-reliance.',
+    a: 'For the analysts, engineers, manufacturers, and governments who must understand defence and build their own.',
   },
   {
     w: 'When',
-    a: 'Now. An institution in formation, beginning in the open with published research, while India has chosen to build.',
+    a: 'Now. A young entity, beginning in the open with published research, operated under the Tiesverse Foundation.',
   },
   {
     w: 'Where',
-    a: 'We begin close to home. India first, and the capabilities of Pakistan and China that matter most to it, studied entirely from the open record.',
+    a: 'From the open record of the entire world, organised and made usable for those who must act on it.',
   },
 ]
 
@@ -28,10 +28,10 @@ export default function Hero() {
     <section className="hero">
       <div className="hero__inner">
         <h1 className="hero__title">
-          We are building India&rsquo;s knowledge base for how defence is built.
+          A nation cannot build what it does not understand.
         </h1>
         <p className="hero__sub">
-          We study how the world is defended, so our nation can build it.
+          DragAura is a sovereign, open-source defence-tech intelligence entity.
         </p>
 
         <div className="hero__ws">

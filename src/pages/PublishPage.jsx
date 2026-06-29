@@ -4,15 +4,15 @@ import { useTransitionNavigate } from '../hooks/useTransitionNavigate.js'
 const COLLECT = [
   {
     t: 'Articles',
-    d: 'Clear, original explainers on how a system or a principle in defence technology actually works, written for builders.',
+    d: 'Clear, original explainers on a capability or a system, and how it actually works, written for analysts and builders.',
   },
   {
-    t: 'Research',
-    d: 'Deeper, sourced studies that take a system or a problem apart, using only the open and declassified record.',
+    t: 'Analysis',
+    d: 'Deeper, sourced studies that take a system or a threat apart, using only the open and declassified record.',
   },
   {
     t: 'Reports',
-    d: 'Structured analysis on capability, programmes, and the state of Indian defence and self-reliance.',
+    d: 'Structured assessments of capability, programmes, and the regional and global balance that decision-makers need to track.',
   },
 ]
 
@@ -24,7 +24,7 @@ export default function PublishPage() {
       eyebrow="Publish"
       title="Publish with DragAura"
       path="/publish"
-      lead="We are gathering articles, research, and reports on how the world's defence technology is engineered, and we want yours. If you can explain a system clearly and source it honestly, there is a place for your work here."
+      lead="We are gathering analysis, articles, and reports on the defence capabilities that shape modern conflict, and on how the systems behind them are engineered, all from the open record. If you can analyse a system clearly and source it honestly, there is a place for your work here."
     >
       <div className="pg__list">
         {COLLECT.map((i) => (

@@ -30,7 +30,7 @@ export default function Footer() {
         <div className="ft__top">
           <div className="ft__brand-col">
             <button className="ft__brand" onClick={() => navigateTo('/')}>DragAura</button>
-            <p className="ft__tagline">We study how the world is defended, so our nation can build it.</p>
+            <p className="ft__tagline">Open-source defence-tech intelligence, built from the open record.</p>
           </div>
 
           <div className="ft__cols">
@@ -59,7 +59,7 @@ export default function Footer() {
 
         <div className="ft__bottom">
           <span className="ft__copy">© {new Date().getFullYear()} DragAura. All rights reserved.</span>
-          <span className="ft__note">Knowledge for a self-reliant India.</span>
+          <span className="ft__note">An entity of the Tiesverse Foundation.</span>
         </div>
       </div>
     </footer>

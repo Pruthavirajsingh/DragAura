@@ -29,17 +29,17 @@ export default function EthicsPage() {
 
       <h2 className="pg__h">Intentional, not radical, openness</h2>
       <p className="pg__p">
-        We begin in public with explanatory research. As the institution grows, deeper material
-        will be shared only on request, and only with verified individuals and institutions who
+        We begin in public with explanatory research. As the entity grows, deeper material
+        will be shared only on request, and only with verified individuals and organisations who
         have a legitimate reason to build. Access is reviewed, the way export-controlled research
         is handled, not offered as an open download.
       </p>
 
-      <h2 className="pg__h">In service of the country</h2>
+      <h2 className="pg__h">In service of those who build</h2>
       <p className="pg__p">
-        Our purpose is to strengthen India's ability to understand and build its own defence,
-        not to undermine anyone's security, including its own. We study the capabilities that
-        matter to India from the open record, so its engineers do not have to start from zero.
+        Our purpose is to strengthen the ability of nations to understand and build their own
+        defence, not to undermine anyone's security. We study the capabilities that matter, from
+        the open record, so engineers do not have to start from zero.
       </p>
 
       <h2 className="pg__h">Raising a concern</h2>

@@ -34,7 +34,7 @@ export default function TermsPage() {
 
       <h2 className="pg__h">Changes and contact</h2>
       <p className="pg__p">
-        We may update these terms as the institution grows, and will post any changes here. These
+        We may update these terms as the entity grows, and will post any changes here. These
         terms are governed by the laws of India. Questions can be sent to
         <a href="mailto:hello@dragaura.com"> hello@dragaura.com</a>.
       </p>

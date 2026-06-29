@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
   <rect width="1200" height="630" fill="#080808"/>
   <rect x="40" y="40" width="1120" height="550" fill="none" stroke="#1f1f1f" stroke-width="1"/>
-  <text x="90" y="150" font-family="Arial, Helvetica, sans-serif" font-size="22" letter-spacing="6" fill="#ffffff" fill-opacity="0.55">SOVEREIGN DEFENCE KNOWLEDGE FOR INDIA</text>
+  <text x="90" y="150" font-family="Arial, Helvetica, sans-serif" font-size="22" letter-spacing="6" fill="#ffffff" fill-opacity="0.55">OPEN-SOURCE DEFENCE-TECH INTELLIGENCE</text>
   <text x="86" y="330" font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="150" letter-spacing="-4" fill="#ffffff">DragAura</text>
-  <text x="90" y="430" font-family="Arial, Helvetica, sans-serif" font-size="40" fill="#ffffff" fill-opacity="0.8">We study how the world is defended,</text>
-  <text x="90" y="486" font-family="Arial, Helvetica, sans-serif" font-size="40" fill="#ffffff" fill-opacity="0.8">so our nation can build it.</text>
+  <text x="90" y="430" font-family="Arial, Helvetica, sans-serif" font-size="40" fill="#ffffff" fill-opacity="0.8">A nation cannot build</text>
+  <text x="90" y="486" font-family="Arial, Helvetica, sans-serif" font-size="40" fill="#ffffff" fill-opacity="0.8">what it does not understand.</text>
 </svg>

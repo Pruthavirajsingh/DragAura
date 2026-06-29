@@ -16,10 +16,10 @@ export default function EmailModal({ onClose }) {
         <button className="em__close" onClick={onClose} aria-label="Close">✕</button>
 
         <p className="em__eyebrow">Follow the work</p>
-        <h2 className="em__title">New research, in the open.</h2>
+        <h2 className="em__title">Open-source intelligence, in the open.</h2>
         <p className="em__text">
-          We are only just beginning. Leave your email and every new study reaches you
-          the day it goes out. Nothing else.
+          We are only just beginning. Leave your email and every new study of the
+          capabilities that shape modern conflict reaches you the day it goes out. Nothing else.
         </p>
 
         <Newsletter variant="modal" />

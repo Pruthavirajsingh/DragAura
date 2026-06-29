@@ -1,5 +1,11 @@
+/*
+  Fill mode is intentionally NOT "both"/"forwards". Leaving a persistent
+  transform on the wrapper would create a containing block and break
+  position: fixed for the navbar and the back button (they would scroll away).
+  With no fill mode, the transform clears once the 0.48s enter finishes.
+*/
 .pw {
-  animation: pw-enter 0.48s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: pw-enter 0.48s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @keyframes pw-enter {

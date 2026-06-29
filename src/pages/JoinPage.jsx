@@ -3,8 +3,8 @@ import Newsletter from '../components/Newsletter.jsx'
 
 const ROLES = [
   {
-    t: 'Defence research analysts',
-    d: 'People who can read the open and declassified record and explain how systems are actually engineered.',
+    t: 'Open-source intelligence analysts',
+    d: 'People who can read the open and declassified record and assess capabilities, programmes, and how systems work.',
   },
   {
     t: 'Engineers and domain experts',
@@ -12,7 +12,7 @@ const ROLES = [
   },
   {
     t: 'Writers and editors',
-    d: 'People who can turn dense technical material into something a builder will genuinely want to read.',
+    d: 'People who can turn dense technical material into something an analyst or builder will genuinely want to read.',
   },
 ]
 
@@ -22,7 +22,7 @@ export default function JoinPage() {
       eyebrow="Join the team"
       title="Help build it"
       path="/join"
-      lead="DragAura is just beginning, and we are looking for a small founding group who care about India building its own defence, and who can do the work to make the knowledge real."
+      lead="DragAura is just beginning, and we are looking for a small founding group who care about nations understanding what they face and building their own defence, and who can do the work to make the intelligence real."
     >
       <div className="pg__list">
         {ROLES.map((r) => (

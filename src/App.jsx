@@ -27,7 +27,7 @@ function BriefPage() {
       eyebrow="The Brief"
       title="The Brief"
       path="/brief"
-      lead="The full brief is being written. The short version: we study how the world's defence technology is engineered, drawn only from open and declassified sources, and we put that knowledge in the hands of India's builders, responsibly and with intent. The complete version, setting out what we share, how, and the lines we will not cross, is coming soon."
+      lead="The full brief is being written. The short version: DragAura is a sovereign, open-source defence-tech intelligence entity, operated under the Tiesverse Foundation. We study, from open and declassified sources, the capabilities that shape modern conflict and how the systems behind them are engineered, and we organise that scattered record into intelligence and knowledge that analysts and builders can act on. The complete version, setting out what we share, how, and the lines we will not cross, is coming soon."
     />
   )
 }
@@ -36,9 +36,9 @@ function MissionPage() {
   return (
     <Page
       eyebrow="The Mission"
-      title="Knowledge as a national asset"
+      title="Intelligence as a national asset"
       path="/mission"
-      lead="India has chosen to build its own defence. The budget is here, the talent is here. What is missing is organised knowledge of how proven systems are actually engineered, so the same ground gets covered again and again. DragAura exists to close that gap, and to turn open knowledge into a national asset so the country never has to start from zero again. We are starting where it matters most: India itself, and the capabilities of Pakistan and China that it must understand, all studied from the open record."
+      lead="A nation cannot build what it does not understand. The talent and the resources to build defence exist in many places. What is missing is organised intelligence: a clear, verified picture of how the systems that shape modern conflict are built, drawn from the vast but scattered open record. DragAura exists to build that picture and put it in the hands of those who must act on it, so a country no longer has to begin from zero. Intelligence as a national asset, for any nation serious about building its own."
     />
   )
 }
@@ -49,7 +49,7 @@ function ResearchPage() {
       eyebrow="Research"
       title="Read the Research"
       path="/research"
-      lead="Our first studies of how the world's defence technology is engineered are in the works. They will appear here, in the open, built only from open and declassified sources. Leave your email on the home page and you will be the first to read them."
+      lead="Our first open-source studies of the capabilities that shape modern conflict, and of how the systems behind them are engineered, are in the works. They will appear here, built only from open and declassified sources. Leave your email on the home page and you will be the first to read them."
     />
   )
 }
