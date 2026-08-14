@@ -45,7 +45,7 @@ export default function EthicsPage() {
       <h2 className="pg__h">Raising a concern</h2>
       <p className="pg__p">
         If you believe something we have published crosses a line, tell us. Write to
-        <a href="mailto:hello@dragaura.com"> hello@dragaura.com</a> and we will review it
+        <a href="mailto:hello@dragaura.in"> hello@dragaura.in</a> and we will review it
         seriously and quickly.
       </p>
     </Page>

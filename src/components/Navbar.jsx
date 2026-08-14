@@ -4,10 +4,8 @@ import { useTransitionNavigate } from '../hooks/useTransitionNavigate.js'
 import './Navbar.css'
 
 const NAV_LINKS = [
-  { label: 'The Brief', path: '/brief' },
-  { label: 'The Mission', path: '/mission' },
-  { label: 'Publish', path: '/publish' },
-  { label: 'Join the team', path: '/join' },
+  { label: 'Weapons', path: '/weapons' },
+  { label: 'Research', path: '/research' },
 ]
 
 export default function Navbar() {
@@ -56,10 +54,10 @@ export default function Navbar() {
             <span className="navbar__btn-full">Follow the work</span>
             <span className="navbar__btn-short">Follow</span>
           </button>
-          <button className="navbar__btn" onClick={() => navigateTo('/research')}>
+          <button className="navbar__btn" onClick={() => navigateTo('/join')}>
             <span className="navbar__plus">+</span>
-            <span className="navbar__btn-full">Read the Research</span>
-            <span className="navbar__btn-short">Research</span>
+            <span className="navbar__btn-full">Join the team</span>
+            <span className="navbar__btn-short">Join</span>
           </button>
 
           {/* Hamburger (mobile) */}

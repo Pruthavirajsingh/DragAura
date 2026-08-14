@@ -1,8 +1,8 @@
 import { useEffect } from 'react'
 
 const DEFAULT_TITLE = 'DragAura, Open-Source Defence-Tech Intelligence'
-const DEFAULT_DESC  = 'DragAura is a sovereign, open-source defence-tech intelligence entity. We study, from open and declassified sources, the capabilities that shape modern conflict and how the systems behind them are engineered.'
-const BASE_URL      = 'https://dragaura.com'
+const DEFAULT_DESC  = 'We wish the world didn’t require defence technology. Since it does, we believe nations should understand it deeply.'
+const BASE_URL      = 'https://www.dragaura.in'
 const DEFAULT_IMAGE = `${BASE_URL}/og-image.svg`
 
 function setMeta(name, value, attr = 'name') {

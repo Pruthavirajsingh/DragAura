@@ -36,7 +36,7 @@ export default function TermsPage() {
       <p className="pg__p">
         We may update these terms as the entity grows, and will post any changes here. These
         terms are governed by the laws of India. Questions can be sent to
-        <a href="mailto:hello@dragaura.com"> hello@dragaura.com</a>.
+        <a href="mailto:hello@dragaura.in"> hello@dragaura.in</a>.
       </p>
     </Page>
   )

@@ -3,7 +3,7 @@ import './Hero.css'
 const FIVE_WS = [
   {
     w: 'Why',
-    a: 'A great deal of the knowledge needed to understand modern defence is already public, yet it is scattered, uneven, and organised for no one. So nations still begin from zero. We exist to change that.',
+    a: 'Because the knowledge already exists, but it is scattered, uneven, and hard to use. DragAura brings it into a form that can actually guide action.',
   },
   {
     w: 'What',
@@ -15,7 +15,7 @@ const FIVE_WS = [
   },
   {
     w: 'When',
-    a: 'Now. A young entity, beginning in the open with published research, operated under the Tiesverse Foundation.',
+    a: 'Now. The work is live, with research beginning to take shape in public.',
   },
   {
     w: 'Where',
@@ -28,10 +28,10 @@ export default function Hero() {
     <section className="hero">
       <div className="hero__inner">
         <h1 className="hero__title">
-          A nation cannot build what it does not understand.
+          We wish the world didn&apos;t require defence technology.
         </h1>
         <p className="hero__sub">
-          DragAura is a sovereign, open-source defence-tech intelligence entity.
+          Since it does, we believe nations should understand it deeply.
         </p>
 
         <div className="hero__ws">

@@ -36,7 +36,7 @@ export default function JoinPage() {
       <p className="pg__note">
         To be straight with you, this is voluntary. We have no funding and cannot pay you.
         What we offer is a real mission, real work, and a place among the people who started it.
-        If that is enough, leave your email and we will reach out.
+        If that is enough, leave your email below and we will reach out.
       </p>
 
       <Newsletter variant="block" />

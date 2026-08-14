@@ -29,6 +29,28 @@
   padding: 9rem 2.5rem 6rem;
 }
 
+.pg__inner--wide {
+  max-width: 1600px;
+}
+
+.pg__header {
+  max-width: 760px;
+}
+
+.pg__inner--wide .pg__header {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.pg__header--centered {
+  text-align: center;
+}
+
+.pg__header--centered .pg__lead {
+  margin-left: auto;
+  margin-right: auto;
+}
+
 .pg__eyebrow {
   font-family: 'Syne', Arial, sans-serif;
   font-weight: 800;

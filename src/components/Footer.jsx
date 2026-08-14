@@ -8,6 +8,9 @@ const SOCIAL = [
 ]
 
 const EXPLORE = [
+  { label: 'Weapons', path: '/weapons' },
+  { label: 'Compare', path: '/weapons/compare' },
+  { label: 'Index', path: '/index' },
   { label: 'Read the Research', path: '/research' },
   { label: 'The Brief', path: '/brief' },
   { label: 'The Mission', path: '/mission' },
@@ -30,7 +33,7 @@ export default function Footer() {
         <div className="ft__top">
           <div className="ft__brand-col">
             <button className="ft__brand" onClick={() => navigateTo('/')}>DragAura</button>
-            <p className="ft__tagline">Open-source defence-tech intelligence, built from the open record.</p>
+            <p className="ft__tagline">Open-source defence-tech intelligence.</p>
           </div>
 
           <div className="ft__cols">

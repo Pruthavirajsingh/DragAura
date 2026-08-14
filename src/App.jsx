@@ -10,6 +10,11 @@ import PrivacyPage from './pages/PrivacyPage.jsx'
 import EthicsPage from './pages/EthicsPage.jsx'
 import TermsPage from './pages/TermsPage.jsx'
 import NotFoundPage from './pages/NotFoundPage.jsx'
+import WeaponsHomePage from './pages/WeaponsHomePage.jsx'
+import CountryWeaponsPage from './pages/CountryWeaponsPage.jsx'
+import WeaponDetailPage from './pages/WeaponDetailPage.jsx'
+import WeaponsComparePage from './pages/WeaponsComparePage.jsx'
+import IndexPage from './pages/IndexPage.jsx'
 
 function Home() {
   return (
@@ -49,7 +54,7 @@ function ResearchPage() {
       eyebrow="Research"
       title="Read the Research"
       path="/research"
-      lead="Our first open-source studies of the capabilities that shape modern conflict, and of how the systems behind them are engineered, are in the works. They will appear here, built only from open and declassified sources. Leave your email on the home page and you will be the first to read them."
+      lead="Our first open-source studies of the capabilities that shape modern conflict, and of how the systems behind them are engineered, are in the works. They will appear here as they are ready. Use Follow the work or join the team if you want to hear when they go live."
     />
   )
 }
@@ -67,6 +72,11 @@ function AnimatedRoutes() {
       <Route path="/privacy" element={<PageWrapper><PrivacyPage /></PageWrapper>} />
       <Route path="/ethics" element={<PageWrapper><EthicsPage /></PageWrapper>} />
       <Route path="/terms" element={<PageWrapper><TermsPage /></PageWrapper>} />
+      <Route path="/weapons" element={<PageWrapper><WeaponsHomePage /></PageWrapper>} />
+      <Route path="/weapons/compare" element={<PageWrapper><WeaponsComparePage /></PageWrapper>} />
+      <Route path="/weapons/:countrySlug" element={<PageWrapper><CountryWeaponsPage /></PageWrapper>} />
+      <Route path="/weapons/:countrySlug/:weaponSlug" element={<PageWrapper><WeaponDetailPage /></PageWrapper>} />
+      <Route path="/index" element={<PageWrapper><IndexPage /></PageWrapper>} />
       <Route path="*" element={<PageWrapper><NotFoundPage /></PageWrapper>} />
     </Routes>
   )

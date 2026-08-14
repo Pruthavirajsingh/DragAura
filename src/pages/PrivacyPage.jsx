@@ -33,7 +33,7 @@ export default function PrivacyPage() {
       <h2 className="pg__h">Your choices</h2>
       <p className="pg__p">
         You can ask us to remove your email at any time, and we will. To unsubscribe or to have
-        your data deleted, write to us at <a href="mailto:hello@dragaura.com">hello@dragaura.com</a>.
+        your data deleted, write to us at <a href="mailto:hello@dragaura.in">hello@dragaura.in</a>.
       </p>
 
       <h2 className="pg__h">Changes</h2>
