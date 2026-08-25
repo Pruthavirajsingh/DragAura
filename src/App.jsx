@@ -15,6 +15,7 @@ import CountryWeaponsPage from './pages/CountryWeaponsPage.jsx'
 import WeaponDetailPage from './pages/WeaponDetailPage.jsx'
 import WeaponsComparePage from './pages/WeaponsComparePage.jsx'
 import IndexPage from './pages/IndexPage.jsx'
+import CompaniesPage from './pages/CompaniesPage.jsx'
 
 function Home() {
   return (
@@ -77,6 +78,7 @@ function AnimatedRoutes() {
       <Route path="/weapons/:countrySlug" element={<PageWrapper><CountryWeaponsPage /></PageWrapper>} />
       <Route path="/weapons/:countrySlug/:weaponSlug" element={<PageWrapper><WeaponDetailPage /></PageWrapper>} />
       <Route path="/index" element={<PageWrapper><IndexPage /></PageWrapper>} />
+      <Route path="/companies" element={<PageWrapper><CompaniesPage /></PageWrapper>} />
       <Route path="*" element={<PageWrapper><NotFoundPage /></PageWrapper>} />
     </Routes>
   )

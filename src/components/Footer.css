@@ -46,10 +46,18 @@
   opacity: 0.55;
 }
 
-.ft__cols {
+.ft__follow {
   display: flex;
-  gap: 3.5rem;
-  flex-wrap: wrap;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-top: 1.5rem;
+}
+
+.ft__cols {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(140px, max-content));
+  gap: 3rem;
+  align-items: start;
 }
 
 .ft__col {
@@ -107,5 +115,14 @@
 @media (max-width: 720px) {
   .ft__inner { padding: 3rem 1.4rem 2rem; }
   .ft__top { gap: 2.2rem; }
-  .ft__cols { gap: 2.2rem; }
+  .ft__cols {
+    grid-template-columns: repeat(2, minmax(140px, 1fr));
+    gap: 2.2rem 1.8rem;
+  }
+}
+
+@media (max-width: 520px) {
+  .ft__cols {
+    grid-template-columns: 1fr;
+  }
 }
