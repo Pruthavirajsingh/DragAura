@@ -4,7 +4,7 @@ import Page from '../components/Page.jsx'
 import { GROUPED_COUNTRIES, WEAPONS_COUNTRY_INDEX } from '../data/weaponsCountries.js'
 import './Weapons.css'
 
-function CountryCard({ country }) {
+function CountryCard({ country, priority = false }) {
   const cardRef = useRef(null)
 
   useLayoutEffect(() => {
@@ -53,7 +53,13 @@ function CountryCard({ country }) {
       to={`/weapons/${country.slug}`}
     >
       <div className="wp__flag-shell" style={{ backgroundColor: country.flagBackground }}>
-        <img className="wp__flag" src={country.flag} alt={`${country.name} flag`} loading="lazy" />
+        <img
+          className="wp__flag"
+          src={country.flag}
+          alt={`${country.name} flag`}
+          loading={priority ? 'eager' : 'lazy'}
+          fetchPriority={priority ? 'high' : 'auto'}
+        />
       </div>
       <div className="wp__card-copy">
         <h3 className="wp__country">{country.name}</h3>
@@ -83,7 +89,7 @@ export default function WeaponsHomePage() {
           </p>
         </div>
 
-        {GROUPED_COUNTRIES.map((group) => (
+        {GROUPED_COUNTRIES.map((group, groupIndex) => (
           <section key={group.continent} className="wp__group">
             <div className="wp__group-head">
               <h2 className="wp__group-title">{group.continent}</h2>
@@ -91,8 +97,12 @@ export default function WeaponsHomePage() {
             </div>
 
             <div className="wp__grid">
-              {group.countries.map((country) => (
-                <CountryCard key={country.slug} country={country} />
+              {group.countries.map((country, countryIndex) => (
+                <CountryCard
+                  key={country.slug}
+                  country={country}
+                  priority={groupIndex === 0 && countryIndex < 3}
+                />
               ))}
             </div>
           </section>

@@ -33,6 +33,15 @@
 }
 
 /* ─── Five Ws ─── */
+.hero__highlight {
+  color: #111110;
+  font: inherit;
+  padding: 0.08em 0.24em 0.12em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  background-color: #ffffff;
+}
+
 .hero__ws {
   display: grid;
   grid-template-columns: repeat(5, 1fr);

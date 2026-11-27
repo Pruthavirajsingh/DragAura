@@ -2,6 +2,7 @@ import { Link, useParams } from 'react-router-dom'
 import Page from '../components/Page.jsx'
 import { getCountryBySlug, COUNTRY_WEAPON_SECTIONS } from '../data/weaponsCountries.js'
 import './Weapons.css'
+import { hasEquipmentDetail } from '../data/equipmentPresentation.js'
 
 export default function CountryWeaponsPage() {
   const { countrySlug } = useParams()
@@ -45,7 +46,11 @@ export default function CountryWeaponsPage() {
               {sections[category].map((weapon) => (
                 <Link key={weapon.slug} className="pg__list-item cw__item" to={`/weapons/${country.slug}/${weapon.slug}`}>
                   <span className="pg__list-title">{weapon.name}</span>
-                  <span className="pg__list-desc">Open dossier</span>
+                  <span className="pg__list-desc">
+                    {weapon.equipment_id
+                      ? [weapon.service_branch, weapon.equipment_subcategory, weapon.service_status].filter(hasEquipmentDetail).join(' · ')
+                      : 'Open dossier'}
+                  </span>
                 </Link>
               ))}
             </div>

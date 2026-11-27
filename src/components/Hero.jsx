@@ -31,7 +31,10 @@ export default function Hero() {
           We wish the world didn&apos;t require defence technology.
         </h1>
         <p className="hero__sub">
-          Since it does, we believe nations should understand it deeply.
+          Since it does,{' '}
+          <mark className="hero__highlight">
+            we believe nations should understand it deeply.
+          </mark>
         </p>
 
         <div className="hero__ws">

@@ -3,7 +3,10 @@ import Page from '../components/Page.jsx'
 import { WEAPONS_COUNTRIES, COUNTRY_WEAPON_SECTIONS } from '../data/weaponsCountries.js'
 import './Weapons.css'
 
-const CATEGORIES = ['Air Defense', 'Missile Defense', 'Aircraft', 'Naval Systems', 'Radar', 'Drones', 'Small Arms']
+const CATEGORIES = [...new Set([
+  'Air Defense', 'Missile Defense', 'Aircraft', 'Naval Systems', 'Radar', 'Drones', 'Small Arms',
+  ...Object.values(COUNTRY_WEAPON_SECTIONS).flatMap((sections) => Object.keys(sections)),
+])]
 
 function getWeapon(sectionMap, countrySlug, category, weaponSlug) {
   return (sectionMap[countrySlug]?.[category] || []).find((item) => item.slug === weaponSlug)

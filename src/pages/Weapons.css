@@ -156,6 +156,9 @@
   border-bottom: 0;
 }
 .wd__label { font-size:.75rem; opacity:.55; text-transform:uppercase; letter-spacing:.12em; }
+.wd__catalogue { margin: 0; }
+.wd__catalogue dd { margin-left: 0; }
+.wd__source { color: inherit; overflow-wrap: anywhere; }
 .wd__value { font-size:1rem; opacity:.95; margin-bottom:.7rem; }
 @media (max-width: 900px) {
   .wp__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }

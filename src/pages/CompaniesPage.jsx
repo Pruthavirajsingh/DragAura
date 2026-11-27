@@ -15,17 +15,9 @@ function getCompanyBadgeText(name) {
     .toUpperCase()
 }
 
-function createCompanyLogoDataUrl(name, countryCode) {
+function getCompanyBadgePath(name, countryCode) {
   const initials = getCompanyBadgeText(name) || countryCode
-  const hue = initials.split('').reduce((sum, char) => sum + char.charCodeAt(0), 0) % 360
-  const svg = `
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" role="img" aria-label="${name}">
-      <rect width="96" height="96" rx="18" fill="transparent"/>
-      <circle cx="48" cy="48" r="38" fill="hsl(${hue} 72% 56%)" fill-opacity="0.16"/>
-      <text x="48" y="57" text-anchor="middle" font-family="Arial, sans-serif" font-size="30" font-weight="800" fill="#f4f4f4">${initials}</text>
-    </svg>
-  `
-  return `data:image/svg+xml;utf8,${encodeURIComponent(svg)}`
+  return `/company-badges/${initials}.webp`
 }
 
 function slugify(value) {
@@ -45,7 +37,7 @@ function getCompanyLogoPath(countrySlug, company) {
 
 function CompanyLogo({ countrySlug, company, countryCode }) {
   const [hasError, setHasError] = useState(false)
-  const fallback = createCompanyLogoDataUrl(company.name, countryCode)
+  const fallback = getCompanyBadgePath(company.name, countryCode)
   const src = hasError ? fallback : getCompanyLogoPath(countrySlug, company)
 
   return (

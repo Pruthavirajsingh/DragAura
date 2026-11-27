@@ -1,4 +1,9 @@
 import countries from 'world-countries'
+import { INDIA_EQUIPMENT_SECTIONS } from './indiaEquipment.js'
+import { CHINA_EQUIPMENT_SECTIONS } from './chinaEquipment.js'
+import { USA_EQUIPMENT_SECTIONS } from './usaEquipment.js'
+import { RUSSIA_EQUIPMENT_SECTIONS } from './russiaEquipment.js'
+import { PAKISTAN_EQUIPMENT_SECTIONS } from './pakistanEquipment.js'
 
 const COUNTRY_OVERRIDES = {
   AF: { continent: 'Asia', categories: ['Air Defense', 'Missile Systems', 'Small Arms'], flagBackground: '#ffffff' },
@@ -185,22 +190,6 @@ function getTier(rank) {
   return 3
 }
 
-const FLAG_OVERRIDES = {
-  AF: 'https://commons.wikimedia.org/wiki/Special:FilePath/Flag_of_Afghanistan_August_19_2021.svg',
-  CN: 'https://commons.wikimedia.org/wiki/Special:FilePath/Flag_of_the_People%27s_Republic_of_China.svg',
-  IN: 'https://commons.wikimedia.org/wiki/Special:FilePath/Flag_of_India.svg',
-  PK: 'https://commons.wikimedia.org/wiki/Special:FilePath/Flag_of_Pakistan.svg',
-  US: 'https://commons.wikimedia.org/wiki/Special:FilePath/Flag_of_the_United_States.svg',
-  JP: 'https://commons.wikimedia.org/wiki/Special:FilePath/Flag_of_Japan.svg',
-  FR: 'https://commons.wikimedia.org/wiki/Special:FilePath/Flag_of_France.svg',
-  RU: 'https://commons.wikimedia.org/wiki/Special:FilePath/Flag_of_Russia.svg',
-  IL: 'https://commons.wikimedia.org/wiki/Special:FilePath/Flag_of_Israel.svg',
-  IR: 'https://commons.wikimedia.org/wiki/Special:FilePath/Flag_of_Iran.svg',
-  AU: 'https://commons.wikimedia.org/wiki/Special:FilePath/Flag_of_Australia.svg',
-  BD: 'https://commons.wikimedia.org/wiki/Special:FilePath/Flag_of_Bangladesh.svg',
-  NP: 'https://commons.wikimedia.org/wiki/Special:FilePath/Flag_of_Nepal.svg',
-}
-
 const CATEGORY_DEFAULTS = ['Air Defense', 'Missile Systems', 'Aircraft']
 
 function getContinent(country) {
@@ -221,7 +210,7 @@ function getCategories(country) {
 }
 
 function getFlagUrl(code) {
-  return FLAG_OVERRIDES[code] || `https://flagcdn.com/w320/${code.toLowerCase()}.png`
+  return `/flags/${code.toLowerCase()}.webp`
 }
 
 function getFlagBackground(country) {
@@ -302,7 +291,7 @@ export function getCountryBySlug(slug) {
   return WEAPONS_COUNTRIES.find((country) => country.slug === slug)
 }
 
-export const COUNTRY_WEAPON_SECTIONS = {
+const EXISTING_WEAPON_SECTIONS = {
   in: {
     'Air Defense': [
       { name: 'Akash', slug: 'akash' },
@@ -337,4 +326,43 @@ export const COUNTRY_WEAPON_SECTIONS = {
       { name: 'HQ-22', slug: 'hq-22' },
     ],
   },
+}
+
+const indiaSections = Object.fromEntries(
+  Object.entries(INDIA_EQUIPMENT_SECTIONS).map(([category, records]) => [category, [...records]])
+)
+const importedSlugs = new Set(Object.values(indiaSections).flat().map((item) => item.slug))
+for (const [category, records] of Object.entries(EXISTING_WEAPON_SECTIONS.in)) {
+  for (const record of records) {
+    if (!importedSlugs.has(record.slug)) (indiaSections[category] ||= []).push(record)
+  }
+}
+
+const chinaSections = Object.fromEntries(
+  Object.entries(CHINA_EQUIPMENT_SECTIONS).map(([category, records]) => [category, [...records]])
+)
+const chinaSlugs = new Set(Object.values(chinaSections).flat().map((item) => item.slug))
+for (const [category, records] of Object.entries(EXISTING_WEAPON_SECTIONS.cn)) {
+  for (const record of records) {
+    if (!chinaSlugs.has(record.slug)) (chinaSections[category] ||= []).push(record)
+  }
+}
+
+const pakistanSections = Object.fromEntries(
+  Object.entries(PAKISTAN_EQUIPMENT_SECTIONS).map(([category, records]) => [category, [...records]])
+)
+const pakistanSlugs = new Set(Object.values(pakistanSections).flat().map((item) => item.slug))
+for (const [category, records] of Object.entries(EXISTING_WEAPON_SECTIONS.pk)) {
+  for (const record of records) {
+    if (!pakistanSlugs.has(record.slug)) (pakistanSections[category] ||= []).push(record)
+  }
+}
+
+export const COUNTRY_WEAPON_SECTIONS = {
+  ...EXISTING_WEAPON_SECTIONS,
+  in: indiaSections,
+  cn: chinaSections,
+  us: USA_EQUIPMENT_SECTIONS,
+  ru: RUSSIA_EQUIPMENT_SECTIONS,
+  pk: pakistanSections,
 }

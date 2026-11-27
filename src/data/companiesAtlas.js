@@ -3,7 +3,7 @@ const COMPANY_COUNTRY_DATA = [
     "cca2": "IN",
     "name": "India",
     "slug": "india",
-    "flag": "https://flagcdn.com/w320/in.png",
+    "flag": "/flags/in.webp",
     "overview": "India's defence industrial base is organized around the Department of Defence Production and the iDEX innovation framework, combining public-sector undertakings, private integrators, and startup-led research into a long-term indigenization program.",
     "sourceNote": "Official context: Ministry of Defence Production, iDEX, and public procurement and production frameworks.",
     "sections": [
@@ -182,7 +182,7 @@ const COMPANY_COUNTRY_DATA = [
     "cca2": "PK",
     "name": "Pakistan",
     "slug": "pakistan",
-    "flag": "https://flagcdn.com/w320/pk.png",
+    "flag": "/flags/pk.webp",
     "overview": "Pakistan's defence production system is coordinated through the Ministry of Defence Production, with an emphasis on indigenization, procurement, research and development, exports, and public-private participation across state establishments and allied organizations.",
     "sourceNote": "Official context: Ministry of Defence Production and Defence Export Promotion Organization.",
     "sections": [
@@ -361,7 +361,7 @@ const COMPANY_COUNTRY_DATA = [
     "cca2": "IL",
     "name": "Israel",
     "slug": "israel",
-    "flag": "https://flagcdn.com/w320/il.png",
+    "flag": "/flags/il.webp",
     "overview": "Israel's defence and homeland security ecosystem is coordinated through SIBAT inside the Ministry of Defence, linking operational requirements, domestic industry, export control, and government-to-government cooperation.",
     "sourceNote": "Official context: SIBAT, IMOD export control, and the Israel Defense and HLS Directory.",
     "sections": [
@@ -546,7 +546,7 @@ const COMPANY_COUNTRY_DATA = [
     "cca2": "JP",
     "name": "Japan",
     "slug": "japan",
-    "flag": "https://flagcdn.com/w320/jp.png",
+    "flag": "/flags/jp.webp",
     "overview": "Japan's defense production and technology base relies primarily on defense-related companies, while ATLA guides research and development, procurement, maintenance, sustainment, industrial-base resilience, and international cooperation.",
     "sourceNote": "Official context: ATLA strategy documents and commissioner statements.",
     "sections": [
@@ -725,7 +725,7 @@ const COMPANY_COUNTRY_DATA = [
     "cca2": "RU",
     "name": "Russia",
     "slug": "russia",
-    "flag": "https://flagcdn.com/w320/ru.png",
+    "flag": "/flags/ru.webp",
     "overview": "Russia's defence-industrial base is concentrated in large state-owned holding groups that integrate aerospace, electronics, shipbuilding, missiles, and advanced materials under central control.",
     "sourceNote": "Official context: state holding structure and public ownership and sanctions records.",
     "sections": [
@@ -904,7 +904,7 @@ const COMPANY_COUNTRY_DATA = [
     "cca2": "CN",
     "name": "China",
     "slug": "china",
-    "flag": "https://flagcdn.com/w320/cn.png",
+    "flag": "/flags/cn.webp",
     "overview": "China's defence-industrial system is anchored by SASAC-controlled state-owned enterprise groups and military-civil fusion arrangements that connect civilian innovation with national defence production.",
     "sourceNote": "Official context: SASAC enterprise directories and public U.S. defense designation lists.",
     "sections": [
@@ -1083,7 +1083,7 @@ const COMPANY_COUNTRY_DATA = [
     "cca2": "US",
     "name": "United States",
     "slug": "united-states",
-    "flag": "https://flagcdn.com/w320/us.png",
+    "flag": "/flags/us.webp",
     "overview": "The United States defence industrial base spans prime contractors, system integrators, and newer software-first vendors that support the Department of Defense's procurement, readiness, and modernization priorities.",
     "sourceNote": "Official context: DoD Industrial Base Growth and the National Defense Industrial Strategy.",
     "sections": [
@@ -1262,7 +1262,7 @@ const COMPANY_COUNTRY_DATA = [
     "cca2": "FR",
     "name": "France",
     "slug": "france",
-    "flag": "https://flagcdn.com/w320/fr.png",
+    "flag": "/flags/fr.webp",
     "overview": "France's BITD is a sovereign industrial base coordinated by the DGA, which steers armament programs, testing, certification, and support for a network of major groups and thousands of SMEs.",
     "sourceNote": "Official context: DGA and the Ministry of Armed Forces BITD pages.",
     "sections": [
@@ -1441,7 +1441,7 @@ const COMPANY_COUNTRY_DATA = [
     "cca2": "TR",
     "name": "Turkey",
     "slug": "turkey",
-    "flag": "https://flagcdn.com/w320/tr.png",
+    "flag": "/flags/tr.webp",
     "overview": "Turkey's defence industrial base is coordinated through SSB and the Turkish Armed Forces Foundation, with a strong emphasis on domestic autonomy, export growth, and foundation-backed industrial capacity.",
     "sourceNote": "Official context: SSB and foundation-owned defense enterprises.",
     "sections": [
@@ -1626,7 +1626,7 @@ const COMPANY_COUNTRY_DATA = [
     "cca2": "KR",
     "name": "South Korea",
     "slug": "south-korea",
-    "flag": "https://flagcdn.com/w320/kr.png",
+    "flag": "/flags/kr.webp",
     "overview": "South Korea's K-Defense industrial base is organized around DAPA and a dense network of major conglomerates, combining high-volume production with advanced electronics, shipbuilding, and software integration.",
     "sourceNote": "Official context: DAPA procurement and defense export frameworks.",
     "sections": [
@@ -1804,7 +1804,7 @@ const COMPANY_COUNTRY_DATA = [
 ]
 
 function getFlagUrl(code) {
-  return `https://flagcdn.com/w320/${code.toLowerCase()}.png`
+  return `/flags/${code.toLowerCase()}.webp`
 }
 
 export const COMPANY_COUNTRIES = COMPANY_COUNTRY_DATA.map((country) => ({
