@@ -4,6 +4,8 @@ import { CHINA_EQUIPMENT_SECTIONS } from './chinaEquipment.js'
 import { USA_EQUIPMENT_SECTIONS } from './usaEquipment.js'
 import { RUSSIA_EQUIPMENT_SECTIONS } from './russiaEquipment.js'
 import { PAKISTAN_EQUIPMENT_SECTIONS } from './pakistanEquipment.js'
+import { ISRAEL_EQUIPMENT_SECTIONS } from './israelEquipment.js'
+import { TURKIYE_EQUIPMENT_SECTIONS } from './turkiyeEquipment.js'
 
 const COUNTRY_OVERRIDES = {
   AF: { continent: 'Asia', categories: ['Air Defense', 'Missile Systems', 'Small Arms'], flagBackground: '#ffffff' },
@@ -365,4 +367,6 @@ export const COUNTRY_WEAPON_SECTIONS = {
   us: USA_EQUIPMENT_SECTIONS,
   ru: RUSSIA_EQUIPMENT_SECTIONS,
   pk: pakistanSections,
+  il: ISRAEL_EQUIPMENT_SECTIONS,
+  tr: TURKIYE_EQUIPMENT_SECTIONS,
 }
